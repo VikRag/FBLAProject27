@@ -1,62 +1,277 @@
 .signup {
-  width: 100%;
-  max-width: 420px;
-  margin: 1.5rem auto;
-  padding: 1.5rem;
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-  box-sizing: border-box;
-}
-.signup h2 { margin: 0 0 1rem; font-size: 1.5rem; }
-.signup form { display: flex; flex-direction: column; gap: 0.35rem; }
-.signup label { font-size: 0.875rem; font-weight: 600; margin-top: 0.5rem; }
-.signup input {
-  width: 100%;
-  box-sizing: border-box;
-  min-height: 44px;            
-  padding: 0.6rem 0.75rem;
-  font-size: 16px;             
-  border: 1px solid #94a3b8;
-  border-radius: 8px;
-}
-.signup input:disabled { background: #f1f5f9; }
-.signup input[aria-invalid="true"] { border-color: #dc2626; }
-.signup input:focus-visible, .signup button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 1px; }
-.signup button {
-  min-height: 44px;
-  margin-top: 0.75rem;
-  padding: 0.6rem 1rem;
-  font-size: 1rem;
-  border: 0;
-  border-radius: 8px;
-  background: #1d4ed8;
-  color: #fff;
-  cursor: pointer;
-}
-.signup button:disabled { opacity: 0.6; cursor: not-allowed; }
-.signup .google-btn { margin-top: 0; background: #fff; color: #1f2937; border: 1px solid #94a3b8; }
-.signup .link-btn { background: none; color: #1d4ed8; margin-top: 0; text-decoration: underline; }
-.signup .field-error, .signup .form-error { margin: 0.15rem 0 0; font-size: 0.85rem; color: #b91c1c; }
-.signup .form-error { padding: 0.6rem 0.75rem; background: #fef2f2; border-radius: 8px; margin-top: 0.75rem; }
-.signup .form-info { margin: 0.75rem 0 0; padding: 0.6rem 0.75rem; font-size: 0.9rem; color: #166534; background: #f0fdf4; border-radius: 8px; }
-.signup .divider { display: flex; align-items: center; gap: 0.75rem; margin: 1rem 0 0.75rem; color: #64748b; font-size: 0.85rem; }
-.signup .divider::before, .signup .divider::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
-.signup .alt-link { text-align: center; margin: 1rem 0 0; font-size: 0.95rem; }
-.signup .alt-link a { display: inline-block; padding: 0.5rem 0.25rem; color: #1d4ed8; }
-.signup .password-wrap { position: relative; }
-.signup .password-wrap input { padding-right: 4.5rem; }
-.signup .toggle-btn {
-  position: absolute; top: 0; right: 0; height: 100%; min-width: 4rem; margin: 0;
-  background: none; color: #1d4ed8; border-radius: 0 8px 8px 0;
-}
-.signup .strength { margin: 0.15rem 0 0; font-size: 0.8rem; }
-.signup .strength-weak { color: #b91c1c; }
-.signup .strength-okay { color: #b45309; }
-.signup .strength-strong { color: #166534; }
-.signup .show-pw { align-self: flex-start; min-height: 44px; }
+  /* Theme */
+  --brand: #2563eb;
+  --brand-dark: #1d4ed8;
+  --brand-soft: #eff6ff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #cbd5e1;
+  --surface: #ffffff;
+  --field-bg: #f8fafc;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+  --warning: #b45309;
 
-@media (max-width: 480px) {
-  .signup { margin: 0; border-radius: 0; border-left: 0; border-right: 0; box-shadow: none; padding: 1.25rem 1rem; }
+  /* Shape */
+  --radius: 10px;
+  --radius-lg: 16px;
+  --ring: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  --ease: 0.18s ease;
 }
+
+/* ---------- Page backdrop (soft gradient behind the card) ---------- */
+body:has(.signup) {
+  background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 60%);
+}
+
+/* ---------- Card ---------- */
+.signup {
+  width: 100%;
+  max-width: 440px;
+  margin: 2rem auto;
+  padding: 2rem 1.75rem;
+  box-sizing: border-box;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.signup h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.signup form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* ---------- Labels & inputs ---------- */
+.signup label {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.signup input:not([type='radio']) {
+  width: 100%;
+  min-height: 46px;              /* comfortable touch target */
+  padding: 0.65rem 0.85rem;
+  box-sizing: border-box;
+  font-size: 16px;               /* stops iOS Safari zooming on focus */
+  color: var(--text);
+  background: var(--field-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--ease), box-shadow var(--ease), background var(--ease);
+}
+
+.signup input::placeholder { color: #94a3b8; }
+.signup input:not([type='radio']):hover:not(:disabled) { border-color: #94a3b8; }
+
+.signup input:not([type='radio']):focus {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--brand);
+  box-shadow: var(--ring);
+}
+
+.signup input:disabled { background: #f1f5f9; cursor: not-allowed; }
+
+.signup input[aria-invalid='true'] {
+  border-color: #dc2626;
+  background: var(--danger-soft);
+}
+.signup input[aria-invalid='true']:focus { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2); }
+
+/* ---------- Password field with Show/Hide ---------- */
+.signup .password-wrap { position: relative; }
+.signup .password-wrap input { padding-right: 4.75rem; }
+
+.signup .toggle-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  min-width: 4.25rem;
+  margin: 0;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brand-dark);
+  background: none;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.signup .toggle-btn:hover:not(:disabled) { background: var(--brand-soft); }
+
+/* ---------- Buttons ---------- */
+.signup button {
+  min-height: 46px;
+  margin-top: 1rem;
+  padding: 0.65rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  background: var(--brand);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background var(--ease), transform var(--ease), box-shadow var(--ease);
+}
+.signup button:hover:not(:disabled) {
+  background: var(--brand-dark);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+.signup button:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+.signup button:focus-visible { outline: none; box-shadow: var(--ring); }
+.signup button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Secondary: Google */
+.signup .google-btn {
+  margin-top: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.signup .google-btn:hover:not(:disabled) {
+  background: var(--field-bg);
+  border-color: #94a3b8;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+/* Text-style button: Forgot password / Show passwords */
+.signup .link-btn {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--brand-dark);
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.signup .link-btn:hover:not(:disabled) { background: none; box-shadow: none; color: var(--brand); }
+.signup .show-pw { align-self: flex-start; margin-top: 0; padding-left: 0; }
+
+/* ---------- Messages ---------- */
+.signup .field-error {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: var(--danger);
+}
+
+.signup .form-error,
+.signup .form-info {
+  margin: 1rem 0 0;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+}
+.signup .form-error { color: var(--danger);  background: var(--danger-soft);  border-color: #fecaca; }
+.signup .form-info  { color: var(--success); background: var(--success-soft); border-color: #bbf7d0; }
+
+/* ---------- Password strength ---------- */
+.signup .strength { margin: 0.2rem 0 0; font-size: 0.8rem; font-weight: 600; }
+.signup .strength-weak   { color: var(--danger); }
+.signup .strength-okay   { color: var(--warning); }
+.signup .strength-strong { color: var(--success); }
+
+/* ---------- Divider & footer link ---------- */
+.signup .divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.signup .divider::before,
+.signup .divider::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
+
+.signup .alt-link {
+  margin: 1.25rem 0 0;
+  font-size: 0.95rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+.signup .alt-link a {
+  display: inline-block;
+  padding: 0.5rem 0.25rem;
+  font-weight: 600;
+  color: var(--brand-dark);
+  text-decoration: none;
+}
+.signup .alt-link a:hover { text-decoration: underline; }
+
+/* ---------- Mobile: card fills the screen ---------- */
+@media (max-width: 480px) {
+  .signup {
+    margin: 0;
+    padding: 1.5rem 1rem;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signup * { transition: none !important; }
+}
+
+/* ---------- "How will you use ResourceHub?" picker ---------- */
+.signup form > p {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.signup .role-options {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.signup .role-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin: 0;                       /* cancels the generic label margin */
+  padding: 1rem;
+  font-weight: 400;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color var(--ease), background var(--ease), box-shadow var(--ease);
+}
+.signup .role-option:hover { border-color: #94a3b8; }
+
+.signup .role-option.selected {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  box-shadow: var(--ring);
+}
+
+.signup .role-option input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--brand);
+}
+
+.signup .role-option span { display: grid; gap: 0.2rem; }
+.signup .role-option strong { font-size: 1rem; }
+.signup .role-option small { font-size: 0.85rem; line-height: 1.4; color: var(--text-muted); }
