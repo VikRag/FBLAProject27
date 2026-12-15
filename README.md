@@ -14,6 +14,24 @@ Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 The page will reload when you make changes.\
 You may also see any lint errors in the console.
 
+### Firebase configuration
+
+The app can run without Firebase configuration, but sign-in, sign-up, and protected
+pages require a Firebase project. Create a `.env` file in the project directory
+with the following values from your Firebase web app:
+
+```text
+REACT_APP_FIREBASE_API_KEY=your-api-key
+REACT_APP_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
+REACT_APP_FIREBASE_PROJECT_ID=your-project-id
+REACT_APP_FIREBASE_STORAGE_BUCKET=your-project.appspot.com
+REACT_APP_FIREBASE_MESSAGING_SENDER_ID=your-sender-id
+REACT_APP_FIREBASE_APP_ID=your-app-id
+REACT_APP_FIREBASE_MEASUREMENT_ID=your-measurement-id
+```
+
+Restart `npm start` after creating or changing `.env`. Do not commit `.env`.
+
 ### `npm test`
 
 Launches the test runner in the interactive watch mode.\

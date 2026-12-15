@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { createUserWithEmailAndPassword, signInWithPopup, updateProfile, deleteUser } from 'firebase/auth';
 import { doc, getDoc, runTransaction, serverTimestamp } from 'firebase/firestore';
-import { auth, db, googleProvider } from '../../../firebase';
+import { auth, db, firebaseConfigured, googleProvider } from '../../../firebase';
 import './signup.css';
 
 const USERNAME_RE = /^[A-Za-z0-9_]{3,20}$/;
@@ -95,6 +95,10 @@ export default function Signup() {
   const runAuth = async (fn) => {
     if (busy) return;
     setStatus({ type: null, message: '' });
+    if (!firebaseConfigured) {
+      setStatus({ type: 'error', message: 'Sign-up is unavailable until Firebase is configured.' });
+      return;
+    }
     setBusy(true);
     try {
       const role = await fn();

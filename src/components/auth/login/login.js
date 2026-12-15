@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { signInWithEmailAndPassword, signInWithPopup, sendPasswordResetEmail } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
-import { auth, db, googleProvider } from '../../../firebase';
+import { auth, db, firebaseConfigured, googleProvider } from '../../../firebase';
 import './login.css';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -44,6 +44,10 @@ export default function Login() {
   const runAuth = async (fn, onSuccess) => {
     if (busy) return;
     setStatus({ type: null, message: '' });
+    if (!firebaseConfigured) {
+      setStatus({ type: 'error', message: 'Sign-in is unavailable until Firebase is configured.' });
+      return;
+    }
     setBusy(true);
     try { await onSuccess(await fn()); }
     catch (err) { setStatus({ type: 'error', message: getAuthError(err) }); }

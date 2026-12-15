@@ -2,7 +2,7 @@ import './App.css';
 import { useEffect, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
-import { auth, db } from './firebase';
+import { auth, db, firebaseConfigured } from './firebase';
 
 import AdminAnalytics from './components/admin/adminAnalytics/adminAnalytics';
 import AdminCalendar from './components/admin/adminCalendar/adminCalendar';
@@ -49,6 +49,11 @@ export default function App() {
   const isUserRoute = path.startsWith('/user/');
 
   useEffect(() => {
+    if (!firebaseConfigured) {
+      setLoading(false);
+      return undefined;
+    }
+
     return onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
       if (!currentUser) { setRole(null); setLoading(false); return; }
