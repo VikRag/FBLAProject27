@@ -1,43 +1,463 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <!-- Basics -->
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2563eb" />
+    <title>ResourceHub: manage and reserve your organization's resources</title>
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="ResourceHub helps organizations manage their resources, and lets members browse, request, and reserve them."
     />
+
+    <!-- Icons and install info -->
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
+    <!-- Link previews (when the site is shared) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ResourceHub" />
+    <meta
+      property="og:description"
+      content="Manage resources, requests, and reservations for your organization in one place."
+    />
+
+    <!-- Decide, before first paint, whether this is the landing page or the React app -->
+    <script>
+      (function () {
+        var p = window.location.pathname;
+        if (p !== '/' && p !== '/index.html') document.documentElement.classList.add('app-route');
+      })();
+    </script>
+
+    <style>
+      /* ============================================================
+         1. Base + theme
+         ============================================================ */
+      :root {
+        --brand: #2563eb;
+        --brand-dark: #1d4ed8;
+        --brand-soft: #eff6ff;
+        --user: #0d9488;
+        --user-dark: #0f766e;
+        --user-soft: #f0fdfa;
+        --text: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --bg: #f8fafc;
+        --radius: 14px;
+      }
+      html { scroll-behavior: smooth; }
+      html, body { margin: 0; }
+      body {
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.55;
+      }
+
+      /* Show the landing page at "/", the React app everywhere else */
+      html.app-route #landing { display: none; }
+      html:not(.app-route) #root { display: none; }
+
+      /* Small loading screen for app routes (replaced when React starts) */
+      .splash {
+        min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 0.75rem; padding: 2rem 1.25rem; text-align: center;
+        background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 60%);
+      }
+      .splash h1 { margin: 0.25rem 0 0; font-size: 1.75rem; }
+      .splash p { max-width: 420px; margin: 0; color: var(--muted); }
+      .logo-mark {
+        width: 40px; height: 40px; display: grid; place-items: center; flex: none;
+        font-weight: 700; font-size: 1.1rem; color: #fff;
+        background: linear-gradient(160deg, #1e40af, #3b82f6);
+        border-radius: 12px; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+      }
+      .splash .logo-mark { width: 56px; height: 56px; font-size: 1.5rem; border-radius: 16px; }
+      .splash-bar { width: 120px; height: 4px; margin-top: 0.75rem; overflow: hidden; background: #dbeafe; border-radius: 4px; }
+      .splash-bar::after {
+        content: ''; display: block; width: 40%; height: 100%; background: var(--brand); border-radius: 4px;
+        animation: slide 1s ease-in-out infinite;
+      }
+      @keyframes slide { from { margin-left: -40%; } to { margin-left: 100%; } }
+
+      /* ============================================================
+         2. Landing page layout
+         ============================================================ */
+      #landing a { color: inherit; text-decoration: none; }
+      .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; box-sizing: border-box; }
+      section { padding: 4.5rem 0; }
+      .eyebrow { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); }
+      .section-title { margin: 0 0 0.75rem; font-size: clamp(1.6rem, 3.5vw, 2.2rem); line-height: 1.2; letter-spacing: -0.015em; }
+      .section-lead { max-width: 620px; margin: 0 0 2.5rem; font-size: 1.05rem; color: var(--muted); }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 1.4rem;
+        font-size: 1rem; font-weight: 600; border-radius: 10px; border: 1.5px solid transparent;
+        transition: background 0.18s, box-shadow 0.18s, transform 0.18s;
+      }
+      .btn-primary { color: #fff !important; background: var(--brand); }
+      .btn-primary:hover { background: var(--brand-dark); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3); }
+      .btn-outline { color: var(--text) !important; background: #fff; border-color: #cbd5e1; }
+      .btn-outline:hover { border-color: #94a3b8; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
+      .btn:active { transform: translateY(1px); }
+      #landing :focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; border-radius: 6px; }
+
+      /* ---------- Top bar ---------- */
+      .topbar { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+      .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
+      .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.15rem; }
+      .nav { display: flex; align-items: center; gap: 1.5rem; }
+      .nav a.link { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+      .nav a.link:hover { color: var(--text); }
+      .nav .btn { min-height: 40px; padding: 0 1.1rem; font-size: 0.95rem; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 3.5rem 0 4rem; background: linear-gradient(180deg, #eff6ff 0%, var(--bg) 100%); }
+      .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2.5rem; align-items: center; }
+      .hero h1 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -0.02em; }
+      .hero h1 span { color: var(--brand); }
+      .hero h1, .section-title { text-wrap: balance; }
+      .hero p.lead { max-width: 480px; margin: 0 0 1.75rem; font-size: 1.1rem; color: var(--muted); }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+      .hero-art svg { display: block; width: 100%; height: auto; }
+
+      /* ---------- Diagram ---------- */
+      .diagram-card { padding: 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); }
+      .diagram-card svg { display: block; width: 100%; height: auto; }
+      .steps-mobile { display: none; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+      .steps-mobile li {
+        position: relative; counter-increment: step; margin: 0 0 0.75rem; padding: 0.85rem 1rem 0.85rem 3.25rem;
+        background: #fff; border: 1px solid var(--line); border-left-width: 4px; border-radius: 12px;
+      }
+      .steps-mobile li::before {
+        content: counter(step); position: absolute; left: 0.9rem; top: 0.85rem; width: 1.6rem; height: 1.6rem;
+        display: grid; place-items: center; font-size: 0.85rem; font-weight: 700; color: #fff; border-radius: 50%;
+      }
+      .steps-mobile .is-admin { border-left-color: var(--brand); }
+      .steps-mobile .is-admin::before { background: var(--brand); }
+      .steps-mobile .is-user { border-left-color: var(--user); }
+      .steps-mobile .is-user::before { background: var(--user); }
+      .steps-mobile strong { display: block; }
+      .steps-mobile small { color: var(--muted); }
+      .tag { display: inline-block; margin-right: 0.4rem; padding: 0 0.5rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 6px; }
+      .is-admin .tag { color: var(--brand-dark); background: var(--brand-soft); }
+      .is-user .tag { color: var(--user-dark); background: var(--user-soft); }
+
+      /* ---------- Admin & User cards ---------- */
+      .roles { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      .role-card { padding: 2rem; border: 1px solid var(--line); border-top-width: 5px; border-radius: 18px; background: #fff; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05); }
+      .role-card.admin { border-top-color: var(--brand); }
+      .role-card.user { border-top-color: var(--user); }
+      .role-head { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.75rem; }
+      .role-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; flex: none; }
+      .admin .role-icon { background: var(--brand-soft); color: var(--brand); }
+      .user .role-icon { background: var(--user-soft); color: var(--user); }
+      .role-card h3 { margin: 0; font-size: 1.4rem; }
+      .role-card .who { margin: 0 0 1.25rem; color: var(--muted); }
+      .features { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+      .features li { position: relative; padding-left: 1.9rem; }
+      .features li::before {
+        content: ''; position: absolute; left: 0; top: 0.25rem; width: 1.15rem; height: 1.15rem; border-radius: 50%;
+        background: no-repeat center / 0.7rem url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.5l2.2 2.2L9.5 3.8' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
+      .admin .features li::before { background-color: var(--brand); }
+      .user .features li::before { background-color: var(--user); }
+      .features strong { font-weight: 600; }
+      .features span { display: block; font-size: 0.9rem; color: var(--muted); }
+
+      .cta { padding: 4rem 0; }
+      .cta-box { padding: 2.75rem 1.5rem; text-align: center; color: #fff; border-radius: 22px; background: linear-gradient(160deg, #1e40af 0%, #2563eb 55%, #3b82f6 100%); }
+      .cta-box h2 { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 3.5vw, 2rem); }
+      .cta-box p { margin: 0 0 1.5rem; color: rgba(255, 255, 255, 0.85); }
+      .cta-box .btn-outline { border-color: transparent; }
+      .footer { padding: 1.5rem 0 2.5rem; font-size: 0.9rem; text-align: center; color: var(--muted); }
+
+      @media (max-width: 860px) {
+        .hero .wrap { grid-template-columns: 1fr; }
+        .hero-art { order: -1; max-width: 460px; margin: 0 auto; }
+        .role-grid { grid-template-columns: 1fr; }
+        .nav a.link { display: none; }
+      }
+      @media (max-width: 700px) {
+        section { padding: 3rem 0; }
+        .diagram-card { display: none; }
+        .steps-mobile { display: block; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .splash-bar::after { animation: none; margin-left: 30%; }
+        .btn { transition: none; }
+      }
+    </style>
   </head>
+
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+    <div id="landing">
+      <header class="topbar">
+        <div class="wrap">
+          <a href="/" class="brand"><span class="logo-mark" aria-hidden="true">R</span> ResourceHub</a>
+          <nav class="nav" aria-label="Main">
+            <a class="link" href="#how">How it works</a>
+            <a class="link" href="#roles">Admin &amp; User</a>
+            <a class="btn btn-outline" href="/login">Log in</a>
+            <a class="btn btn-primary" href="/signup">Sign up</a>
+          </nav>
+        </div>
+      </header>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+      <main>
+        <!-- ---------- Hero with illustration ---------- -->
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="wrap">
+            <div>
+              <p class="eyebrow">Resource management</p>
+              <h1 id="hero-title">Every resource, <span>one place</span>.</h1>
+              <p class="lead">
+                ResourceHub helps your organization keep track of what it owns, and lets members browse, request, and
+                reserve it without the back-and-forth.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="/signup">Get started</a>
+                <a class="btn btn-outline" href="#how">See how it works</a>
+              </div>
+            </div>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+            <div class="hero-art">
+              <svg viewBox="0 0 520 420" role="img" aria-label="Illustration of the ResourceHub dashboard with a calendar, resource list and a confirmed reservation">
+                <defs>
+                  <linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+                  <linearGradient id="g-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>
+                  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.18"/></filter>
+                  <filter id="shadow-sm" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.16"/></filter>
+                </defs>
+                <!-- backdrop blobs -->
+                <circle cx="270" cy="210" r="195" fill="url(#g-bg)"/>
+                <circle cx="470" cy="70" r="26" fill="#bfdbfe"/>
+                <circle cx="40" cy="350" r="18" fill="#99f6e4"/>
+
+                <!-- app window -->
+                <g filter="url(#shadow)">
+                  <rect x="50" y="60" width="400" height="290" rx="18" fill="#fff"/>
+                </g>
+                <path d="M50 78a18 18 0 0 1 18-18h364a18 18 0 0 1 18 18v22H50z" fill="#f1f5f9"/>
+                <circle cx="72" cy="80" r="5" fill="#fca5a5"/><circle cx="90" cy="80" r="5" fill="#fcd34d"/><circle cx="108" cy="80" r="5" fill="#86efac"/>
+
+                <!-- sidebar -->
+                <rect x="50" y="100" width="92" height="250" fill="url(#g-blue)"/>
+                <path d="M50 350h92v0a0 0 0 0 1 0 0" fill="none"/>
+                <rect x="62" y="116" width="26" height="26" rx="8" fill="#fff" opacity="0.95"/>
+                <text x="75" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8" font-family="system-ui,sans-serif">R</text>
+                <rect x="62" y="160" width="68" height="9" rx="4.5" fill="#fff"/>
+                <rect x="62" y="184" width="54" height="9" rx="4.5" fill="#fff" opacity="0.55"/>
+                <rect x="62" y="208" width="62" height="9" rx="4.5" fill="#fff" opacity="0.55"/>
+                <rect x="62" y="232" width="48" height="9" rx="4.5" fill="#fff" opacity="0.55"/>
+
+                <!-- stat cards -->
+                <rect x="160" y="116" width="86" height="52" rx="10" fill="#eff6ff"/>
+                <rect x="170" y="127" width="34" height="7" rx="3.5" fill="#93c5fd"/>
+                <text x="170" y="156" font-size="18" font-weight="700" fill="#1d4ed8" font-family="system-ui,sans-serif">128</text>
+                <rect x="254" y="116" width="86" height="52" rx="10" fill="#f0fdfa"/>
+                <rect x="264" y="127" width="34" height="7" rx="3.5" fill="#5eead4"/>
+                <text x="264" y="156" font-size="18" font-weight="700" fill="#0f766e" font-family="system-ui,sans-serif">42</text>
+                <rect x="348" y="116" width="86" height="52" rx="10" fill="#fefce8"/>
+                <rect x="358" y="127" width="34" height="7" rx="3.5" fill="#fde047"/>
+                <text x="358" y="156" font-size="18" font-weight="700" fill="#a16207" font-family="system-ui,sans-serif">7</text>
+
+                <!-- calendar grid -->
+                <rect x="160" y="182" width="170" height="152" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+                <rect x="172" y="194" width="60" height="8" rx="4" fill="#cbd5e1"/>
+                <g fill="#e2e8f0">
+                  <rect x="172" y="214" width="18" height="18" rx="5"/><rect x="196" y="214" width="18" height="18" rx="5"/><rect x="220" y="214" width="18" height="18" rx="5"/><rect x="244" y="214" width="18" height="18" rx="5"/><rect x="268" y="214" width="18" height="18" rx="5"/><rect x="292" y="214" width="18" height="18" rx="5"/>
+                  <rect x="172" y="238" width="18" height="18" rx="5"/><rect x="220" y="238" width="18" height="18" rx="5"/><rect x="268" y="238" width="18" height="18" rx="5"/><rect x="292" y="238" width="18" height="18" rx="5"/>
+                  <rect x="172" y="262" width="18" height="18" rx="5"/><rect x="196" y="262" width="18" height="18" rx="5"/><rect x="244" y="262" width="18" height="18" rx="5"/><rect x="268" y="262" width="18" height="18" rx="5"/>
+                  <rect x="196" y="286" width="18" height="18" rx="5"/><rect x="220" y="286" width="18" height="18" rx="5"/><rect x="292" y="286" width="18" height="18" rx="5"/>
+                </g>
+                <rect x="196" y="238" width="18" height="18" rx="5" fill="#2563eb"/>
+                <rect x="244" y="238" width="18" height="18" rx="5" fill="#14b8a6"/>
+                <rect x="244" y="286" width="18" height="18" rx="5" fill="#2563eb"/>
+                <rect x="220" y="262" width="18" height="18" rx="5" fill="#14b8a6"/>
+
+                <!-- resource list -->
+                <rect x="342" y="182" width="92" height="152" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+                <g>
+                  <rect x="352" y="194" width="20" height="20" rx="6" fill="#bfdbfe"/><rect x="378" y="198" width="46" height="6" rx="3" fill="#cbd5e1"/><rect x="378" y="208" width="30" height="5" rx="2.5" fill="#e2e8f0"/>
+                  <rect x="352" y="226" width="20" height="20" rx="6" fill="#99f6e4"/><rect x="378" y="230" width="46" height="6" rx="3" fill="#cbd5e1"/><rect x="378" y="240" width="30" height="5" rx="2.5" fill="#e2e8f0"/>
+                  <rect x="352" y="258" width="20" height="20" rx="6" fill="#fde68a"/><rect x="378" y="262" width="46" height="6" rx="3" fill="#cbd5e1"/><rect x="378" y="272" width="30" height="5" rx="2.5" fill="#e2e8f0"/>
+                  <rect x="352" y="290" width="20" height="20" rx="6" fill="#fecaca"/><rect x="378" y="294" width="46" height="6" rx="3" fill="#cbd5e1"/><rect x="378" y="304" width="30" height="5" rx="2.5" fill="#e2e8f0"/>
+                </g>
+
+                <!-- floating: reservation confirmed -->
+                <g filter="url(#shadow-sm)">
+                  <rect x="306" y="30" width="196" height="52" rx="14" fill="#fff"/>
+                </g>
+                <circle cx="332" cy="56" r="13" fill="#14b8a6"/>
+                <path d="M325.5 56.5l4.2 4.2 8-8.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="352" y="53" font-size="12.5" font-weight="700" fill="#0f172a" font-family="system-ui,sans-serif">Reservation confirmed</text>
+                <text x="352" y="69" font-size="11" fill="#64748b" font-family="system-ui,sans-serif">Conference Room B</text>
+
+                <!-- floating: new request -->
+                <g filter="url(#shadow-sm)">
+                  <rect x="10" y="300" width="170" height="52" rx="14" fill="#fff"/>
+                </g>
+                <circle cx="36" cy="326" r="13" fill="#2563eb"/>
+                <text x="36" y="331" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text>
+                <text x="56" y="323" font-size="12.5" font-weight="700" fill="#0f172a" font-family="system-ui,sans-serif">New requests</text>
+                <text x="56" y="339" font-size="11" fill="#64748b" font-family="system-ui,sans-serif">Waiting for review</text>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- Diagram: how it works ---------- -->
+        <section id="how" aria-labelledby="how-title">
+          <div class="wrap">
+            <p class="eyebrow">How it works</p>
+            <h2 class="section-title" id="how-title">From “we have it” to “it’s booked”</h2>
+            <p class="section-lead">Admins set up the resources. Users find what they need and ask for it. Admins schedule it, and it lands in the calendar.</p>
+
+            <!-- Desktop: swim-lane diagram -->
+            <div class="diagram-card">
+              <svg viewBox="0 0 1000 340" role="img" aria-label="Diagram. An admin adds resources, a user browses and requests one, the admin schedules it, then the user gets a reservation and the admin tracks usage in analytics.">
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#64748b"/></marker>
+                </defs>
+                <style>
+                  .lane-label { font: 700 12px system-ui, sans-serif; letter-spacing: 0.1em; }
+                  .t { font: 700 15px system-ui, sans-serif; fill: #0f172a; }
+                  .s { font: 12px system-ui, sans-serif; fill: #64748b; }
+                  .n { font: 700 12px system-ui, sans-serif; fill: #fff; }
+                  .flow { fill: none; stroke: #64748b; stroke-width: 2; marker-end: url(#arrow); }
+                </style>
+                <!-- lanes -->
+                <rect x="0" y="24" width="1000" height="132" rx="16" fill="#eff6ff"/>
+                <rect x="0" y="184" width="1000" height="132" rx="16" fill="#f0fdfa"/>
+                <text class="lane-label" fill="#1d4ed8" transform="translate(34 90) rotate(-90)" text-anchor="middle">ADMIN</text>
+                <text class="lane-label" fill="#0f766e" transform="translate(34 250) rotate(-90)" text-anchor="middle">USER</text>
+
+                <!-- arrows (drawn first so boxes sit on top) -->
+                <path class="flow" d="M180 124 V248 H276"/>
+                <path class="flow" d="M430 248 H451"/>
+                <path class="flow" d="M530 216 V92 H626"/>
+                <path class="flow" d="M705 124 V248 H801"/>
+                <path class="flow" d="M780 92 H801"/>
+
+                <!-- admin boxes -->
+                <g>
+                  <rect x="105" y="60" width="150" height="64" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+                  <text class="t" x="123" y="88">Add resources</text><text class="s" x="123" y="108">Inventory</text>
+                  <circle cx="105" cy="60" r="12" fill="#2563eb"/><text class="n" x="105" y="64.5" text-anchor="middle">1</text>
+
+                  <rect x="630" y="60" width="150" height="64" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/>
+                  <text class="t" x="648" y="88">Schedule</text><text class="s" x="648" y="108">Scheduling · Calendar</text>
+                  <circle cx="630" cy="60" r="12" fill="#2563eb"/><text class="n" x="630" y="64.5" text-anchor="middle">4</text>
+
+                  <rect x="805" y="60" width="150" height="64" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>
+                  <text class="t" x="823" y="88">Track usage</text><text class="s" x="823" y="108">Analytics</text>
+                </g>
+
+                <!-- user boxes -->
+                <g>
+                  <rect x="280" y="216" width="150" height="64" rx="12" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+                  <text class="t" x="298" y="244">Browse</text><text class="s" x="298" y="264">Browse resources</text>
+                  <circle cx="280" cy="216" r="12" fill="#0d9488"/><text class="n" x="280" y="220.5" text-anchor="middle">2</text>
+
+                  <rect x="455" y="216" width="150" height="64" rx="12" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+                  <text class="t" x="473" y="244">Request</text><text class="s" x="473" y="264">Request resources</text>
+                  <circle cx="455" cy="216" r="12" fill="#0d9488"/><text class="n" x="455" y="220.5" text-anchor="middle">3</text>
+
+                  <rect x="805" y="216" width="150" height="64" rx="12" fill="#fff" stroke="#0d9488" stroke-width="2"/>
+                  <text class="t" x="823" y="244">Reservation</text><text class="s" x="823" y="264">Reservations</text>
+                  <circle cx="805" cy="216" r="12" fill="#0d9488"/><text class="n" x="805" y="220.5" text-anchor="middle">5</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Mobile: same flow as a simple list -->
+            <ol class="steps-mobile" aria-label="Steps">
+              <li class="is-admin"><span class="tag">Admin</span><strong>Add resources</strong><small>Inventory</small></li>
+              <li class="is-user"><span class="tag">User</span><strong>Browse</strong><small>Browse resources</small></li>
+              <li class="is-user"><span class="tag">User</span><strong>Request</strong><small>Request resources</small></li>
+              <li class="is-admin"><span class="tag">Admin</span><strong>Schedule</strong><small>Scheduling · Calendar</small></li>
+              <li class="is-user"><span class="tag">User</span><strong>Reservation</strong><small>Reservations</small></li>
+              <li class="is-admin"><span class="tag">Admin</span><strong>Track usage</strong><small>Analytics</small></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ---------- Admin & User ---------- -->
+        <section class="roles" id="roles" aria-labelledby="roles-title">
+          <div class="wrap">
+            <p class="eyebrow">Two roles</p>
+            <h2 class="section-title" id="roles-title">Built for the people who run it and the people who use it</h2>
+            <p class="section-lead">Everyone gets a dashboard that fits what they do.</p>
+
+            <div class="role-grid">
+              <article class="role-card admin">
+                <div class="role-head">
+                  <span class="role-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+                  </span>
+                  <h3>Admin</h3>
+                </div>
+                <p class="who">Creates and manages an organization and its resources.</p>
+                <ul class="features">
+                  <li><strong>Dashboard</strong><span>See the whole organization at a glance.</span></li>
+                  <li><strong>Inventory</strong><span>Add and manage every resource.</span></li>
+                  <li><strong>People</strong><span>Manage the members of your organization.</span></li>
+                  <li><strong>Scheduling &amp; Calendar</strong><span>Set availability and see all bookings.</span></li>
+                  <li><strong>Analytics</strong><span>Understand how resources are used.</span></li>
+                </ul>
+              </article>
+
+              <article class="role-card user">
+                <div class="role-head">
+                  <span class="role-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+                  </span>
+                  <h3>User</h3>
+                </div>
+                <p class="who">Joins an Organization and uses the Resources available to them.</p>
+                <ul class="features">
+                  <li><strong>Dashboard</strong><span>Your requests and bookings in one view.</span></li>
+                  <li><strong>Browse Resources</strong><span>See what is available.</span></li>
+                  <li><strong>Request Resources</strong><span>Ask for what you need.</span></li>
+                  <li><strong>My Requests</strong><span>Follow each request until it is answered.</span></li>
+                  <li><strong>Reservations</strong><span>Keep track of what you have booked.</span></li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section class="cta" aria-labelledby="cta-title">
+          <div class="wrap">
+            <div class="cta-box">
+              <h2 id="cta-title">Ready to get your Resources Organized?</h2>
+              <p>Create an Account to get Started.</p>
+              <div class="hero-actions" style="justify-content:center">
+                <a class="btn btn-outline" href="/signup">Sign Up</a>
+                <a class="btn btn-outline" href="/login">Log In</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer"><div class="wrap">ResourceHub</div></footer>
+    </div>
+
+    <div id="root">
+      <div class="splash" role="status" aria-live="polite">
+        <div class="logo-mark" aria-hidden="true">R</div>
+        <h1>ResourceHub</h1>
+        <p>Manage Resources, Requests, and Reservations for your Organization in One Place.</p>
+        <div class="splash-bar" aria-hidden="true"></div>
+      </div>
+    </div>
   </body>
 </html>
