@@ -51,7 +51,7 @@ async function saveUserProfile(user, username, onboardingIntent) {
   await runTransaction(db, async (tx) => {
     const [userSnap, usernameSnap] = await Promise.all([tx.get(userRef), tx.get(usernameRef)]);
     if (userSnap.exists()) return;
-    if (usernameSnap.exists()) throw { code: 'username-taken' };
+    if (usernameSnap.exists()) throw Object.assign(new Error('Username taken'), { code: 'username-taken' });
     tx.set(usernameRef, { uid: user.uid, createdAt: serverTimestamp() });
     tx.set(userRef, { uid: user.uid, username, usernameLower, email: user.email || '', displayName: user.displayName || username, photoURL: user.photoURL || '', onboardingIntent, createdAt: serverTimestamp() });
   });
@@ -130,10 +130,10 @@ export default function Signup() {
 
   return (
     <div className="signup">
-      <h2>Create Your ResourceHub Account</h2>
-      <form onSubmit={handleSubmit} noValidate>
-        <p>How would you like to use ResourceHub?</p>
-        <div className="role-options">
+      <aside className="signup-side">
+        <p className="signup-brand">ResourceHub</p>
+        <p className="signup-side-title" id="role-heading">How would you like to use ResourceHub?</p>
+        <div className="role-options" role="radiogroup" aria-labelledby="role-heading">
           {ROLE_OPTIONS.map((opt) => (
             <label key={opt.value} className={`role-option ${onboardingIntent === opt.value ? 'selected' : ''}`}>
               <input type="radio" name="onboardingIntent" value={opt.value} checked={onboardingIntent === opt.value} onChange={() => setOnboardingIntent(opt.value)} disabled={busy} />
@@ -141,18 +141,24 @@ export default function Signup() {
             </label>
           ))}
         </div>
-        {renderField('username', 'Username', { type: 'text', autoComplete: 'username', placeholder: 'Username', maxLength: 20, autoCapitalize: 'none' })}
-        {renderField('email', 'Email', { type: 'email', autoComplete: 'email', inputMode: 'email', autoCapitalize: 'none', placeholder: 'you@example.com' })}
-        {renderField('password', 'Password', { type: passType, autoComplete: 'new-password', placeholder: 'At least 8 Characters', maxLength: 128 }, strength && <p className={`strength strength-${strength.level}`} aria-live="polite">Strength: {strength.label}</p>)}
-        {renderField('confirm', 'Confirm password', { type: passType, autoComplete: 'new-password', placeholder: 'Repeat Password', maxLength: 128 })}
-        <button type="button" className="link-btn show-pw" onClick={() => setShowPassword((s) => !s)} aria-pressed={showPassword}>{showPassword ? 'Hide Passwords' : 'Show Passwords'}</button>
-        {status.type === 'error' && <p className="form-error" role="alert">{status.message}</p>}
-        {status.type === 'info' && <p className="form-info" role="status">{status.message}</p>}
-        <button type="submit" disabled={busy}>{busy ? 'Please wait…' : 'Create Account'}</button>
-        <div className="divider"><span>or</span></div>
-        <button type="button" className="google-btn" onClick={handleGoogle} disabled={busy}>{busy ? 'Please wait…' : 'Continue with Google'}</button>
-      </form>
-      <p className="alt-link">Already have an Account? <a href="/login">Log In</a></p>
+      </aside>
+
+      <section className="signup-main">
+        <h2>Create Your ResourceHub Account</h2>
+        <form onSubmit={handleSubmit} noValidate>
+          {renderField('username', 'Username', { type: 'text', autoComplete: 'username', placeholder: 'Username', maxLength: 20, autoCapitalize: 'none' })}
+          {renderField('email', 'Email', { type: 'email', autoComplete: 'email', inputMode: 'email', autoCapitalize: 'none', placeholder: 'you@example.com' })}
+          {renderField('password', 'Password', { type: passType, autoComplete: 'new-password', placeholder: 'At least 8 Characters', maxLength: 128 }, strength && <p className={`strength strength-${strength.level}`} aria-live="polite">Strength: {strength.label}</p>)}
+          {renderField('confirm', 'Confirm password', { type: passType, autoComplete: 'new-password', placeholder: 'Repeat Password', maxLength: 128 })}
+          <button type="button" className="link-btn show-pw" onClick={() => setShowPassword((s) => !s)} aria-pressed={showPassword}>{showPassword ? 'Hide Passwords' : 'Show Passwords'}</button>
+          {status.type === 'error' && <p className="form-error" role="alert">{status.message}</p>}
+          {status.type === 'info' && <p className="form-info" role="status">{status.message}</p>}
+          <button type="submit" disabled={busy}>{busy ? 'Please wait…' : 'Create Account'}</button>
+          <div className="divider"><span>or</span></div>
+          <button type="button" className="google-btn" onClick={handleGoogle} disabled={busy}>{busy ? 'Please wait…' : 'Continue with Google'}</button>
+        </form>
+        <p className="alt-link">Already have an Account? <a href="/login">Log In</a></p>
+      </section>
     </div>
   );
 }
