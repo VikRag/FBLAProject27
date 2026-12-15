@@ -83,15 +83,18 @@ const Login = () => {
     setBusy(true);
     try {
       await sendPasswordReset(email.trim());
+      setInfo('If an account exists for that email, a reset link is on its way.' + BACKEND_NOTE);
+      setErrors({});
     } catch (err) {
       if (err && (err.code === 'auth/too-many-requests' || err.code === 'auth/network-request-failed')) {
-        setBusy(false);
-        return setFormError(friendlyError(err));
+        setFormError(friendlyError(err));
+      } else {
+        setInfo('If an account exists for that email, a reset link is on its way.' + BACKEND_NOTE);
+        setErrors({});
       }
+    } finally {
+      setBusy(false);
     }
-    setInfo('If an account exists for that email, a reset link is on its way.' + BACKEND_NOTE);
-    setErrors({});
-    setBusy(false);
   };
 
   return (

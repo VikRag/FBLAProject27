@@ -1,9 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
-import Dashboard from './components/Dashboard';
 
-test('renders learn react link', () => {
+test('renders the welcome page navigation', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /welcome/i })).toBeTruthy();
+  expect(screen.getByText(/choose an area to continue/i)).toBeTruthy();
 });
