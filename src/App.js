@@ -14,6 +14,7 @@ import AdminSidebar from './components/admin/adminSidebar/adminSidebar';
 
 import Login from './components/auth/login/login';
 import Signup from './components/auth/signup/signup';
+import Footer from './components/common/footer/footer';
 import Navbar from './components/common/navbar/navbar';
 
 import UserBrowseResources from './components/user/userBrowseResources/userBrowseResources';
@@ -63,7 +64,7 @@ export default function App() {
     });
   }, []);
 
-  if (loading) return <div className="app-container">Loading ResourceHub...</div>;
+  if (loading) return <div className="app-container">Loading CompassOrbit...</div>;
   if (user && !role) return <div className="app-container"><p>Unable to load your account permissions. Please try again.</p></div>;
   if (isAdminRoute && (!user || role !== 'admin')) { window.location.replace(user ? '/user/dashboard' : '/login'); return null; }
   if (isUserRoute && (!user || role !== 'member')) { window.location.replace(user ? '/admin/dashboard' : '/login'); return null; }
@@ -78,11 +79,12 @@ export default function App() {
         {isUserRoute && <UserSidebar />}
         <main className="page-content">
           {Page ? <Page /> : <>
-            <h1>Welcome to ResourceHub</h1>
+            <h1>Welcome to CompassOrbit</h1>
             {!user && <><p>Choose an area to continue.</p><a href="/login">Login</a>{' | '}<a href="/signup">Create Account</a></>}
           </>}
         </main>
       </div>
+      <Footer />
     </div>
   );
 }

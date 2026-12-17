@@ -1,7 +1,16 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--space);
+  color: var(--silver);
+}
+
 .app-layout {
   align-items: stretch;
   display: flex;
-  min-height: calc(100vh - 64px);
+  flex: 1;
+  min-height: calc(100vh - 128px);
 }
 
 .page-content {
@@ -17,7 +26,7 @@
 
   .admin-sidebar,
   .user-sidebar {
-    border-bottom: 1px solid #d1d5db;
+    border-bottom: 1px solid var(--line);
     border-right: 0;
     min-height: auto;
   }

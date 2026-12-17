@@ -1,6 +1,6 @@
 .user-sidebar {
-  background-color: #f3f4f6;
-  border-right: 1px solid #d1d5db;
+  background-color: #e4e9f1;
+  border-right: 1px solid var(--line);
   box-sizing: border-box;
   flex: 0 0 220px;
   min-height: calc(100vh - 64px);
@@ -23,13 +23,20 @@
 }
 
 .user-sidebar a {
-  border-radius: 4px;
-  color: #1f2937;
+  border-radius: 8px;
+  color: var(--silver);
   display: block;
   padding: 10px;
   text-decoration: none;
+  transition: background-color 0.18s, color 0.18s;
 }
 
 .user-sidebar a:hover {
-  background-color: #e5e7eb;
+  background-color: rgba(112, 91, 219, 0.12);
+  color: #5543b6;
+}
+
+.user-sidebar a:focus-visible {
+  outline: 3px solid rgba(112, 91, 219, 0.3);
+  outline-offset: 2px;
 }

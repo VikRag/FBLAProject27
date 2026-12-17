@@ -23,7 +23,7 @@ export default function AdminDashboard() {
     <div className="admin-dashboard">
       <h2>Admin Dashboard</h2>
       <h3>Welcome, {username}!</h3>
-      <p>You are viewing the ResourceHub Admin Dashboard.</p>
+      <p>You are viewing the CompassOrbit Admin Dashboard.</p>
       <p>Manage your organization's resources, inventory, members, and requests.</p>
     </div>
   );

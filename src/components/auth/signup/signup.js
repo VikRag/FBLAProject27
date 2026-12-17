@@ -135,8 +135,8 @@ export default function Signup() {
   return (
     <div className="signup">
       <aside className="signup-side">
-        <p className="signup-brand">ResourceHub</p>
-        <p className="signup-side-title" id="role-heading">How would you like to use ResourceHub?</p>
+        <p className="signup-brand">CompassOrbit</p>
+        <p className="signup-side-title" id="role-heading">How would you like to use CompassOrbit?</p>
         <div className="role-options" role="radiogroup" aria-labelledby="role-heading">
           {ROLE_OPTIONS.map((opt) => (
             <label key={opt.value} className={`role-option ${onboardingIntent === opt.value ? 'selected' : ''}`}>
@@ -148,7 +148,7 @@ export default function Signup() {
       </aside>
 
       <section className="signup-main">
-        <h2>Create Your ResourceHub Account</h2>
+        <h2>Create Your CompassOrbit Account</h2>
         <form onSubmit={handleSubmit} noValidate>
           {renderField('username', 'Username', { type: 'text', autoComplete: 'username', placeholder: 'Username', maxLength: 20, autoCapitalize: 'none' })}
           {renderField('email', 'Email', { type: 'email', autoComplete: 'email', inputMode: 'email', autoCapitalize: 'none', placeholder: 'you@example.com' })}
