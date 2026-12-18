@@ -1,6 +1,6 @@
 import './App.css';
 import { useEffect, useState } from 'react';
-import { onAuthStateChanged } from 'firebase/auth';
+import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { auth, db, firebaseConfigured } from './firebase';
 
@@ -43,6 +43,7 @@ const PAGES = {
 export default function App() {
   const [user, setUser] = useState(null);
   const [role, setRole] = useState(null);
+  const [accountName, setAccountName] = useState('');
   const [loading, setLoading] = useState(true);
 
   const path = window.location.pathname;
@@ -57,8 +58,14 @@ export default function App() {
 
     return onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
-      if (!currentUser) { setRole(null); setLoading(false); return; }
-      try { const snap = await getDoc(doc(db, 'users', currentUser.uid)); setRole((snap.exists() && snap.data().onboardingIntent) || 'member'); }
+      if (!currentUser) { setRole(null); setAccountName(''); setLoading(false); return; }
+      setAccountName(currentUser.displayName || currentUser.email?.split('@')[0] || 'Account');
+      try {
+        const snap = await getDoc(doc(db, 'users', currentUser.uid));
+        const profile = snap.exists() ? snap.data() : {};
+        setRole(profile.onboardingIntent || 'member');
+        setAccountName(profile.username || currentUser.displayName || currentUser.email?.split('@')[0] || 'Account');
+      }
       catch { setRole(null); }
       finally { setLoading(false); }
     });
@@ -70,10 +77,11 @@ export default function App() {
   if (isUserRoute && (!user || role !== 'member')) { window.location.replace(user ? '/admin/dashboard' : '/login'); return null; }
 
   const Page = PAGES[path];
+  const handleLogout = () => signOut(auth);
 
   return (
     <div className="app-container">
-      <Navbar />
+      <Navbar accountName={user ? accountName : ''} onLogout={handleLogout} />
       <div className="app-layout">
         {isAdminRoute && <AdminSidebar />}
         {isUserRoute && <UserSidebar />}
