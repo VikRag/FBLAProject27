@@ -6,6 +6,12 @@ import './login.css';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+const HIGHLIGHTS = [
+  'Browse and request resources',
+  'Keep track of your reservations',
+  'Manage inventory, people, and schedules',
+];
+
 const AUTH_ERRORS = {
   'auth/invalid-credential': 'Incorrect email or password.',
   'auth/wrong-password': 'Incorrect email or password.',
@@ -84,28 +90,39 @@ export default function Login() {
 
   return (
     <div className="login">
-      <h2>Login</h2>
-      <form onSubmit={handleSubmit} noValidate>
-        <label htmlFor="login-email">Email</label>
-        <input id="login-email" ref={emailRef} type="email" autoComplete="email" inputMode="email" autoCapitalize="none" placeholder="you@example.com" value={email} disabled={busy} onChange={(e) => { setEmail(e.target.value); clearError('email'); }} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'login-email-err' : undefined} />
-        <FieldError id="login-email-err" message={errors.email} />
+      <aside className="login-side">
+        <p className="login-brand">CompassOrbit</p>
+        <p className="login-side-title">Welcome back</p>
+        <p className="login-side-text">Log in to manage your organization’s resources, or to browse, request, and reserve what you need.</p>
+        <ul className="login-points">
+          {HIGHLIGHTS.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      </aside>
 
-        <label htmlFor="login-password">Password</label>
-        <div className="password-wrap">
-          <input id="login-password" ref={passRef} type={showPassword ? 'text' : 'password'} autoComplete="current-password" placeholder="Password" value={password} disabled={busy} onChange={(e) => { setPassword(e.target.value); clearError('password'); }} aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? 'login-pass-err' : undefined} />
-          <button type="button" className="toggle-btn" onClick={() => setShowPassword((s) => !s)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword}>{showPassword ? 'Hide' : 'Show'}</button>
-        </div>
-        <FieldError id="login-pass-err" message={errors.password} />
+      <section className="login-main">
+        <h2>Log In to Your CompassOrbit Account</h2>
+        <form onSubmit={handleSubmit} noValidate>
+          <label htmlFor="login-email">Email</label>
+          <input id="login-email" ref={emailRef} type="email" autoComplete="email" inputMode="email" autoCapitalize="none" placeholder="you@example.com" value={email} disabled={busy} onChange={(e) => { setEmail(e.target.value); clearError('email'); }} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'login-email-err' : undefined} />
+          <FieldError id="login-email-err" message={errors.email} />
 
-        {status.type === 'error' && <p className="form-error" role="alert">{status.message}</p>}
-        {status.type === 'info' && <p className="form-info" role="status">{status.message}</p>}
+          <label htmlFor="login-password">Password</label>
+          <div className="password-wrap">
+            <input id="login-password" ref={passRef} type={showPassword ? 'text' : 'password'} autoComplete="current-password" placeholder="Password" value={password} disabled={busy} onChange={(e) => { setPassword(e.target.value); clearError('password'); }} aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? 'login-pass-err' : undefined} />
+            <button type="button" className="toggle-btn" onClick={() => setShowPassword((s) => !s)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword}>{showPassword ? 'Hide' : 'Show'}</button>
+          </div>
+          <FieldError id="login-pass-err" message={errors.password} />
 
-        <button type="submit" disabled={busy}>{busy ? 'Please wait…' : 'Login'}</button>
-        <div className="divider"><span>or</span></div>
-        <button type="button" className="google-btn" onClick={handleGoogle} disabled={busy}>Continue with Google</button>
-        <button type="button" className="link-btn" onClick={handleReset} disabled={busy}>Forgot Password?</button>
-      </form>
-      <p className="alt-link">New Here? <a href="/signup">Create an Account</a></p>
+          {status.type === 'error' && <p className="form-error" role="alert">{status.message}</p>}
+          {status.type === 'info' && <p className="form-info" role="status">{status.message}</p>}
+
+          <button type="submit" disabled={busy}>{busy ? 'Please wait…' : 'Login'}</button>
+          <div className="divider"><span>or</span></div>
+          <button type="button" className="google-btn" onClick={handleGoogle} disabled={busy}>Continue with Google</button>
+          <button type="button" className="link-btn" onClick={handleReset} disabled={busy}>Forgot Password?</button>
+        </form>
+        <p className="alt-link">New Here? <a href="/signup">Create an Account</a></p>
+      </section>
     </div>
   );
 }

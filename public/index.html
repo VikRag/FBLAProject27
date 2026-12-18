@@ -1,22 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <!-- Basics -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<<<<<<< Updated upstream
     <meta name="theme-color" content="#2563eb" />
     <title>ResourceHub: manage and reserve your organization's resources</title>
+=======
+    <meta name="theme-color" content="#eef1f5" />
+    <title>CompassOrbit: manage and reserve your organization’s resources</title>
+>>>>>>> Stashed changes
     <meta
       name="description"
       content="ResourceHub helps organizations manage their resources, and lets members browse, request, and reserve them."
     />
 
-    <!-- Icons and install info -->
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
-    <!-- Link previews (when the site is shared) -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="ResourceHub" />
     <meta
@@ -24,7 +26,6 @@
       content="Manage resources, requests, and reservations for your organization in one place."
     />
 
-    <!-- Decide, before first paint, whether this is the landing page or the React app -->
     <script>
       (function () {
         var p = window.location.pathname;
@@ -34,6 +35,7 @@
 
     <style>
       :root {
+<<<<<<< Updated upstream
         --brand: #2563eb;
         --brand-dark: #1d4ed8;
         --brand-soft: #eff6ff;
@@ -44,34 +46,58 @@
         --muted: #64748b;
         --line: #e2e8f0;
         --bg: #f8fafc;
+=======
+        --brand: #00a9bd;
+        --brand-dark: #006d7d;        --brand-soft: rgba(0, 169, 189, 0.12);
+        --user: #705bdb;
+        --user-dark: #5543b6;
+        --user-soft: rgba(112, 91, 219, 0.12);
+        --ink: #102037;
+        --text: #202a3f;
+        --muted: #55617a;
+        --line: #d3dbe7;
+        --bg: #eef1f5;
+        --bg-alt: #e5eaf1;
+        --panel: #ffffff;
+>>>>>>> Stashed changes
         --radius: 14px;
+        --shadow: 0 10px 30px rgba(24, 35, 63, 0.1);
       }
-      html { scroll-behavior: smooth; }
+      html { scroll-behavior: smooth; scroll-padding-top: 76px; }
       html, body { margin: 0; }
       body {
         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         color: var(--text);
         background: var(--bg);
-        line-height: 1.55;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
       }
 
-      /* Show the landing page at "/", the React app everywhere else */
       html.app-route #landing { display: none; }
       html:not(.app-route) #root { display: none; }
 
-      /* Small loading screen for app routes (replaced when React starts) */
       .splash {
         min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
         gap: 0.75rem; padding: 2rem 1.25rem; text-align: center;
+<<<<<<< Updated upstream
         background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 60%);
+=======
+        background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 60%);
+>>>>>>> Stashed changes
       }
       .splash h1 { margin: 0.25rem 0 0; font-size: 1.75rem; }
       .splash p { max-width: 420px; margin: 0; color: var(--muted); }
       .logo-mark {
         width: 40px; height: 40px; display: grid; place-items: center; flex: none;
+<<<<<<< Updated upstream
         font-weight: 700; font-size: 1.1rem; color: #fff;
         background: linear-gradient(160deg, #1e40af, #3b82f6);
         border-radius: 12px; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+=======
+        font-weight: 700; font-size: 1.1rem; color: var(--ink);
+        background: linear-gradient(135deg, var(--brand), var(--user));
+        border-radius: 12px; box-shadow: 0 8px 20px rgba(0, 169, 189, 0.25);
+>>>>>>> Stashed changes
       }
       .splash .logo-mark { width: 56px; height: 56px; font-size: 1.5rem; border-radius: 16px; }
       .splash-bar { width: 120px; height: 4px; margin-top: 0.75rem; overflow: hidden; background: #dbeafe; border-radius: 4px; }
@@ -81,22 +107,23 @@
       }
       @keyframes slide { from { margin-left: -40%; } to { margin-left: 100%; } }
 
-      /* ============================================================
-         2. Landing page layout
-         ============================================================ */
       #landing a { color: inherit; text-decoration: none; }
       .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; box-sizing: border-box; }
-      section { padding: 4.5rem 0; }
-      .eyebrow { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); }
-      .section-title { margin: 0 0 0.75rem; font-size: clamp(1.6rem, 3.5vw, 2.2rem); line-height: 1.2; letter-spacing: -0.015em; }
-      .section-lead { max-width: 620px; margin: 0 0 2.5rem; font-size: 1.05rem; color: var(--muted); }
+      section { padding: 5rem 0; }
+      .eyebrow { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-dark); }
+      .section-title { margin: 0 0 0.75rem; font-size: clamp(1.6rem, 3.5vw, 2.2rem); line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+      .section-lead { max-width: 620px; margin: 0 0 2.75rem; font-size: 1.05rem; color: var(--muted); }
 
-      /* Buttons */
+      .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+      .skip-link { position: absolute; left: -999px; top: 0.5rem; z-index: 20; padding: 0.6rem 1rem; color: #fff; background: var(--ink); border-radius: 8px; }
+      .skip-link:focus { left: 0.5rem; }
+
       .btn {
-        display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 1.4rem;
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 46px; padding: 0 1.4rem;
         font-size: 1rem; font-weight: 600; border-radius: 10px; border: 1.5px solid transparent;
-        transition: background 0.18s, box-shadow 0.18s, transform 0.18s;
+        transition: background 0.18s, box-shadow 0.18s, transform 0.18s, border-color 0.18s;
       }
+<<<<<<< Updated upstream
       .btn-primary { color: #fff !important; background: var(--brand); }
       .btn-primary:hover { background: var(--brand-dark); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3); }
       .btn-outline { color: var(--text) !important; background: #fff; border-color: #cbd5e1; }
@@ -106,25 +133,42 @@
 
       /* ---------- Top bar ---------- */
       .topbar { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+=======
+      .btn-primary { color: var(--ink) !important; background: #49d7e5; }
+      .btn-primary:hover { background: #28c5d6; box-shadow: 0 6px 16px rgba(0, 169, 189, 0.3); }
+      .btn-outline { color: var(--text) !important; background: var(--panel); border-color: var(--line); }
+      .btn-outline:hover { border-color: var(--brand); box-shadow: 0 4px 12px rgba(24, 35, 63, 0.12); }
+      .btn:active { transform: translateY(1px); }
+      #landing :focus-visible { outline: 3px solid var(--brand-dark); outline-offset: 2px; border-radius: 6px; }
+
+      .topbar { position: sticky; top: 0; z-index: 10; background: rgba(238, 241, 245, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+>>>>>>> Stashed changes
       .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
       .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.15rem; }
       .nav { display: flex; align-items: center; gap: 1.5rem; }
-      .nav a.link { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+      .nav a.link { font-size: 0.95rem; font-weight: 500; color: var(--muted); transition: color 0.18s; }
       .nav a.link:hover { color: var(--text); }
       .nav .btn { min-height: 40px; padding: 0 1.1rem; font-size: 0.95rem; }
 
+<<<<<<< Updated upstream
       /* ---------- Hero ---------- */
       .hero { padding: 3.5rem 0 4rem; background: linear-gradient(180deg, #eff6ff 0%, var(--bg) 100%); }
+=======
+      .hero { padding: 4rem 0 4.5rem; background: radial-gradient(ellipse at 82% 10%, rgba(112, 91, 219, 0.14), transparent 40%), linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%); }
+>>>>>>> Stashed changes
       .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2.5rem; align-items: center; }
-      .hero h1 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -0.02em; }
-      .hero h1 span { color: var(--brand); }
-      .hero h1, .section-title { text-wrap: balance; }
-      .hero p.lead { max-width: 480px; margin: 0 0 1.75rem; font-size: 1.1rem; color: var(--muted); }
+      .hero h1 { margin: 0 0 1rem; font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+      .hero h1 span { color: var(--brand-dark); }
+      .hero p.lead { max-width: 490px; margin: 0 0 1.9rem; font-size: 1.125rem; color: var(--muted); }
       .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
       .hero-art svg { display: block; width: 100%; height: auto; }
 
+<<<<<<< Updated upstream
       /* ---------- Diagram ---------- */
       .diagram-card { padding: 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); }
+=======
+      .diagram-card { padding: 1.5rem; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+>>>>>>> Stashed changes
       .diagram-card svg { display: block; width: 100%; height: auto; }
       .steps-mobile { display: none; margin: 0; padding: 0; list-style: none; counter-reset: step; }
       .steps-mobile li {
@@ -136,7 +180,7 @@
         display: grid; place-items: center; font-size: 0.85rem; font-weight: 700; color: #fff; border-radius: 50%;
       }
       .steps-mobile .is-admin { border-left-color: var(--brand); }
-      .steps-mobile .is-admin::before { background: var(--brand); }
+      .steps-mobile .is-admin::before { background: var(--brand); color: var(--ink); }
       .steps-mobile .is-user { border-left-color: var(--user); }
       .steps-mobile .is-user::before { background: var(--user); }
       .steps-mobile strong { display: block; }
@@ -145,108 +189,163 @@
       .is-admin .tag { color: var(--brand-dark); background: var(--brand-soft); }
       .is-user .tag { color: var(--user-dark); background: var(--user-soft); }
 
+<<<<<<< Updated upstream
       /* ---------- Admin & User cards ---------- */
       .roles { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
       .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
       .role-card { padding: 2rem; border: 1px solid var(--line); border-top-width: 5px; border-radius: 18px; background: #fff; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05); }
+=======
+      .roles { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      .role-card { padding: 2rem; border: 1px solid var(--line); border-top-width: 5px; border-radius: 18px; background: var(--panel); box-shadow: 0 6px 20px rgba(24, 35, 63, 0.07); transition: transform 0.2s, box-shadow 0.2s; }
+      .role-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+>>>>>>> Stashed changes
       .role-card.admin { border-top-color: var(--brand); }
       .role-card.user { border-top-color: var(--user); }
       .role-head { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.75rem; }
       .role-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; flex: none; }
-      .admin .role-icon { background: var(--brand-soft); color: var(--brand); }
-      .user .role-icon { background: var(--user-soft); color: var(--user); }
+      .admin .role-icon { background: var(--brand-soft); color: var(--brand-dark); }
+      .user .role-icon { background: var(--user-soft); color: var(--user-dark); }
       .role-card h3 { margin: 0; font-size: 1.4rem; }
       .role-card .who { margin: 0 0 1.25rem; color: var(--muted); }
-      .features { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+      .features { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
       .features li { position: relative; padding-left: 1.9rem; }
       .features li::before {
         content: ''; position: absolute; left: 0; top: 0.25rem; width: 1.15rem; height: 1.15rem; border-radius: 50%;
         background: no-repeat center / 0.7rem url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.5l2.2 2.2L9.5 3.8' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
       }
-      .admin .features li::before { background-color: var(--brand); }
+      .admin .features li::before { background-color: var(--brand-dark); }
       .user .features li::before { background-color: var(--user); }
       .features strong { font-weight: 600; }
       .features span { display: block; font-size: 0.9rem; color: var(--muted); }
 
+<<<<<<< Updated upstream
       .cta { padding: 4rem 0; }
       .cta-box { padding: 2.75rem 1.5rem; text-align: center; color: #fff; border-radius: 22px; background: linear-gradient(160deg, #1e40af 0%, #2563eb 55%, #3b82f6 100%); }
       .cta-box h2 { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 3.5vw, 2rem); }
       .cta-box p { margin: 0 0 1.5rem; color: rgba(255, 255, 255, 0.85); }
+=======
+      .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+      .team-card {
+        display: flex; flex-direction: column; align-items: center; padding: 2rem 1.5rem 1.75rem; text-align: center;
+        background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: 0 6px 20px rgba(24, 35, 63, 0.07); transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .team-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+      .avatar {
+        position: relative; width: 120px; height: 120px; margin-bottom: 1.1rem; overflow: hidden; border-radius: 50%;
+        background: linear-gradient(135deg, var(--brand), var(--user));
+        box-shadow: 0 0 0 4px var(--panel), 0 0 0 6px var(--line);
+      }
+      .avatar-fallback { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2rem; font-weight: 700; letter-spacing: 0.02em; color: var(--ink); }
+      .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .team-card h3 { margin: 0; font-size: 1.2rem; }
+      .team-role { margin: 0.15rem 0 0.75rem; font-size: 0.9rem; font-weight: 600; color: var(--brand-dark); }
+      .team-bio { margin: 0 0 1.25rem; font-size: 0.95rem; color: var(--muted); }
+      .team-card .btn { margin-top: auto; min-height: 40px; padding: 0 1.1rem; font-size: 0.9rem; }
+
+      .cta { padding: 1rem 0 5rem; }
+      .cta-box { padding: 3rem 1.5rem; text-align: center; color: #fff; border-radius: 22px; background: linear-gradient(135deg, #18233f 0%, #50458d 58%, #116778 100%); box-shadow: var(--shadow); }
+      .cta-box h2 { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 3.5vw, 2rem); text-wrap: balance; }
+      .cta-box p { margin: 0 0 1.5rem; color: #dbe3f1; }
+>>>>>>> Stashed changes
       .cta-box .btn-outline { border-color: transparent; }
-      .footer { padding: 1.5rem 0 2.5rem; font-size: 0.9rem; text-align: center; color: var(--muted); }
+      .footer { padding: 2rem 0 2.5rem; font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); }
+      .footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+      .footer nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+      .footer a:hover { color: var(--text); }
+      .footer .brand { font-size: 1rem; color: var(--text); }
 
       @media (max-width: 860px) {
         .hero .wrap { grid-template-columns: 1fr; }
         .hero-art { order: -1; max-width: 460px; margin: 0 auto; }
         .role-grid { grid-template-columns: 1fr; }
+        .team-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
         .nav a.link { display: none; }
       }
       @media (max-width: 700px) {
-        section { padding: 3rem 0; }
+        section { padding: 3.25rem 0; }
         .diagram-card { display: none; }
         .steps-mobile { display: block; }
+        .footer .wrap { flex-direction: column; align-items: flex-start; }
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .splash-bar::after { animation: none; margin-left: 30%; }
-        .btn { transition: none; }
+        .btn, .role-card, .team-card { transition: none; }
+        .role-card:hover, .team-card:hover { transform: none; }
       }
     </style>
   </head>
 
   <body>
     <div id="landing">
+      <a class="skip-link" href="#main">Skip to content</a>
+
       <header class="topbar">
         <div class="wrap">
           <a href="/" class="brand"><span class="logo-mark" aria-hidden="true">R</span> ResourceHub</a>
           <nav class="nav" aria-label="Main">
             <a class="link" href="#how">How it works</a>
-            <a class="link" href="#roles">Admin &amp; User</a>
+            <a class="link" href="#roles">Admin &amp; user</a>
+            <a class="link" href="#team">Team</a>
             <a class="btn btn-outline" href="/login">Log in</a>
             <a class="btn btn-primary" href="/signup">Sign up</a>
           </nav>
         </div>
       </header>
 
-      <main>
-        <!-- ---------- Hero with illustration ---------- -->
+      <main id="main">
         <section class="hero" aria-labelledby="hero-title">
           <div class="wrap">
             <div>
-              <p class="eyebrow">Resource Management</p>
-              <h1 id="hero-title">Every Resource, <span>one Place</span>.</h1>
+              <p class="eyebrow">Resource management</p>
+              <h1 id="hero-title">Every resource, <span>one place</span>.</h1>
               <p class="lead">
+<<<<<<< Updated upstream
                 ResourceHub helps your Organization keep track of what it Owns, and lets Members Browse, Request, and
                 Reserve it without the Back-and-Forth.
+=======
+                CompassOrbit helps your organization keep track of what it owns, and lets members browse, request, and
+                reserve it without the back-and-forth.
+>>>>>>> Stashed changes
               </p>
               <div class="hero-actions">
-                <a class="btn btn-primary" href="/signup">Get Started</a>
-                <a class="btn btn-outline" href="#how">How it Works</a>
+                <a class="btn btn-primary" href="/signup">Get started</a>
+                <a class="btn btn-outline" href="#how">How it works</a>
               </div>
             </div>
 
             <div class="hero-art">
+<<<<<<< Updated upstream
               <svg viewBox="0 0 520 420" role="img" aria-label="Illustration of the ResourceHub dashboard with a calendar, resource list and a confirmed reservation">
+=======
+              <svg viewBox="0 0 520 420" role="img" aria-label="Illustration of the CompassOrbit dashboard with a calendar, a resource list, and a confirmed reservation">
+>>>>>>> Stashed changes
                 <defs>
                   <linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
                   <linearGradient id="g-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>
                   <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.18"/></filter>
                   <filter id="shadow-sm" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.16"/></filter>
                 </defs>
-                <!-- backdrop blobs -->
                 <circle cx="270" cy="210" r="195" fill="url(#g-bg)"/>
                 <circle cx="470" cy="70" r="26" fill="#bfdbfe"/>
                 <circle cx="40" cy="350" r="18" fill="#99f6e4"/>
 
+<<<<<<< Updated upstream
                 <!-- app window -->
                 <g filter="url(#shadow)">
                   <rect x="50" y="60" width="400" height="290" rx="18" fill="#fff"/>
                 </g>
                 <path d="M50 78a18 18 0 0 1 18-18h364a18 18 0 0 1 18 18v22H50z" fill="#f1f5f9"/>
+=======
+                <g filter="url(#shadow)"><rect x="50" y="60" width="400" height="290" rx="18" fill="#111a35"/></g>
+                <path d="M50 78a18 18 0 0 1 18-18h364a18 18 0 0 1 18 18v22H50z" fill="#1a2748"/>
+>>>>>>> Stashed changes
                 <circle cx="72" cy="80" r="5" fill="#fca5a5"/><circle cx="90" cy="80" r="5" fill="#fcd34d"/><circle cx="108" cy="80" r="5" fill="#86efac"/>
 
-                <!-- sidebar -->
                 <rect x="50" y="100" width="92" height="250" fill="url(#g-blue)"/>
+<<<<<<< Updated upstream
                 <path d="M50 350h92v0a0 0 0 0 1 0 0" fill="none"/>
                 <rect x="62" y="116" width="26" height="26" rx="8" fill="#fff" opacity="0.95"/>
                 <text x="75" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8" font-family="system-ui,sans-serif">R</text>
@@ -270,6 +369,28 @@
                 <rect x="160" y="182" width="170" height="152" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
                 <rect x="172" y="194" width="60" height="8" rx="4" fill="#cbd5e1"/>
                 <g fill="#e2e8f0">
+=======
+                <rect x="62" y="116" width="26" height="26" rx="8" fill="#57e5f5" opacity="0.95"/>
+                <text x="75" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#080d21" font-family="system-ui,sans-serif">C</text>
+                <rect x="62" y="160" width="68" height="9" rx="4.5" fill="#e8eef9"/>
+                <rect x="62" y="184" width="54" height="9" rx="4.5" fill="#e8eef9" opacity="0.55"/>
+                <rect x="62" y="208" width="62" height="9" rx="4.5" fill="#e8eef9" opacity="0.55"/>
+                <rect x="62" y="232" width="48" height="9" rx="4.5" fill="#e8eef9" opacity="0.55"/>
+
+                <rect x="160" y="116" width="86" height="52" rx="10" fill="#162447"/>
+                <rect x="170" y="127" width="34" height="7" rx="3.5" fill="#57e5f5"/>
+                <text x="170" y="156" font-size="18" font-weight="700" fill="#57e5f5" font-family="system-ui,sans-serif">128</text>
+                <rect x="254" y="116" width="86" height="52" rx="10" fill="#182342"/>
+                <rect x="264" y="127" width="34" height="7" rx="3.5" fill="#55e6a5"/>
+                <text x="264" y="156" font-size="18" font-weight="700" fill="#55e6a5" font-family="system-ui,sans-serif">42</text>
+                <rect x="348" y="116" width="86" height="52" rx="10" fill="#211f48"/>
+                <rect x="358" y="127" width="34" height="7" rx="3.5" fill="#8878ff"/>
+                <text x="358" y="156" font-size="18" font-weight="700" fill="#b2a8ff" font-family="system-ui,sans-serif">7</text>
+
+                <rect x="160" y="182" width="170" height="152" rx="12" fill="#0b1229" stroke="#283550"/>
+                <rect x="172" y="194" width="60" height="8" rx="4" fill="#a0adc4"/>
+                <g fill="#283550">
+>>>>>>> Stashed changes
                   <rect x="172" y="214" width="18" height="18" rx="5"/><rect x="196" y="214" width="18" height="18" rx="5"/><rect x="220" y="214" width="18" height="18" rx="5"/><rect x="244" y="214" width="18" height="18" rx="5"/><rect x="268" y="214" width="18" height="18" rx="5"/><rect x="292" y="214" width="18" height="18" rx="5"/>
                   <rect x="172" y="238" width="18" height="18" rx="5"/><rect x="220" y="238" width="18" height="18" rx="5"/><rect x="268" y="238" width="18" height="18" rx="5"/><rect x="292" y="238" width="18" height="18" rx="5"/>
                   <rect x="172" y="262" width="18" height="18" rx="5"/><rect x="196" y="262" width="18" height="18" rx="5"/><rect x="244" y="262" width="18" height="18" rx="5"/><rect x="268" y="262" width="18" height="18" rx="5"/>
@@ -280,8 +401,12 @@
                 <rect x="244" y="286" width="18" height="18" rx="5" fill="#2563eb"/>
                 <rect x="220" y="262" width="18" height="18" rx="5" fill="#14b8a6"/>
 
+<<<<<<< Updated upstream
                 <!-- resource list -->
                 <rect x="342" y="182" width="92" height="152" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+=======
+                <rect x="342" y="182" width="92" height="152" rx="12" fill="#0b1229" stroke="#283550"/>
+>>>>>>> Stashed changes
                 <g>
                   <rect x="352" y="194" width="20" height="20" rx="6" fill="#bfdbfe"/><rect x="378" y="198" width="46" height="6" rx="3" fill="#cbd5e1"/><rect x="378" y="208" width="30" height="5" rx="2.5" fill="#e2e8f0"/>
                   <rect x="352" y="226" width="20" height="20" rx="6" fill="#99f6e4"/><rect x="378" y="230" width="46" height="6" rx="3" fill="#cbd5e1"/><rect x="378" y="240" width="30" height="5" rx="2.5" fill="#e2e8f0"/>
@@ -289,6 +414,7 @@
                   <rect x="352" y="290" width="20" height="20" rx="6" fill="#fecaca"/><rect x="378" y="294" width="46" height="6" rx="3" fill="#cbd5e1"/><rect x="378" y="304" width="30" height="5" rx="2.5" fill="#e2e8f0"/>
                 </g>
 
+<<<<<<< Updated upstream
                 <!-- floating: reservation confirmed -->
                 <g filter="url(#shadow-sm)">
                   <rect x="306" y="30" width="196" height="52" rx="14" fill="#fff"/>
@@ -306,22 +432,34 @@
                 <text x="36" y="331" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">3</text>
                 <text x="56" y="323" font-size="12.5" font-weight="700" fill="#0f172a" font-family="system-ui,sans-serif">New Requests</text>
                 <text x="56" y="339" font-size="11" fill="#64748b" font-family="system-ui,sans-serif">Waiting for Review</text>
+=======
+                <g filter="url(#shadow-sm)"><rect x="306" y="30" width="196" height="52" rx="14" fill="#111a35"/></g>
+                <circle cx="332" cy="56" r="13" fill="#55e6a5"/>
+                <path d="M325.5 56.5l4.2 4.2 8-8.2" fill="none" stroke="#080d21" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="352" y="53" font-size="12.5" font-weight="700" fill="#e8eef9" font-family="system-ui,sans-serif">Reservation confirmed</text>
+                <text x="352" y="69" font-size="11" fill="#a0adc4" font-family="system-ui,sans-serif">Conference Room B</text>
+
+                <g filter="url(#shadow-sm)"><rect x="10" y="300" width="170" height="52" rx="14" fill="#111a35"/></g>
+                <circle cx="36" cy="326" r="13" fill="#8878ff"/>
+                <text x="36" y="331" text-anchor="middle" font-size="14" font-weight="700" fill="#080d21" font-family="system-ui,sans-serif">3</text>
+                <text x="56" y="323" font-size="12.5" font-weight="700" fill="#e8eef9" font-family="system-ui,sans-serif">New requests</text>
+                <text x="56" y="339" font-size="11" fill="#a0adc4" font-family="system-ui,sans-serif">Waiting for review</text>
+>>>>>>> Stashed changes
               </svg>
             </div>
           </div>
         </section>
 
-        <!-- ---------- Diagram: how it works ---------- -->
         <section id="how" aria-labelledby="how-title">
           <div class="wrap">
-            <p class="eyebrow">How it Works</p>
+            <p class="eyebrow">How it works</p>
             <h2 class="section-title" id="how-title">From “we have it” to “it’s booked”</h2>
-            <p class="section-lead">Admins set up the Resources. Users find what they need and ask for it. Admins Schedule it, and it lands in the Calendar.</p>
+            <p class="section-lead">Admins set up the resources. Users find what they need and ask for it. Admins schedule it, and it lands in the calendar.</p>
 
-            <!-- Desktop: swim-lane diagram -->
             <div class="diagram-card">
               <svg viewBox="0 0 1000 340" role="img" aria-label="Diagram. An admin adds resources, a user browses and requests one, the admin schedules it, then the user gets a reservation and the admin tracks usage in analytics.">
                 <defs>
+<<<<<<< Updated upstream
                   <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#64748b"/></marker>
                 </defs>
                 <style>
@@ -336,29 +474,52 @@
                 <rect x="0" y="184" width="1000" height="132" rx="16" fill="#f0fdfa"/>
                 <text class="lane-label" fill="#1d4ed8" transform="translate(34 90) rotate(-90)" text-anchor="middle">ADMIN</text>
                 <text class="lane-label" fill="#0f766e" transform="translate(34 250) rotate(-90)" text-anchor="middle">USER</text>
+=======
+                  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#55617a"/></marker>
+                </defs>
+                <style>
+                  .lane-label { font: 700 12px system-ui, sans-serif; letter-spacing: 0.1em; }
+                  .t { font: 700 15px system-ui, sans-serif; fill: #202a3f; }
+                  .s { font: 12px system-ui, sans-serif; fill: #55617a; }
+                  .n { font: 700 12px system-ui, sans-serif; fill: #fff; }
+                  .n-dark { font: 700 12px system-ui, sans-serif; fill: #102037; }
+                  .flow { fill: none; stroke: #705bdb; stroke-width: 2; marker-end: url(#arrow); }
+                </style>
+                <rect x="0" y="24" width="1000" height="132" rx="16" fill="#e7f5f7"/>
+                <rect x="0" y="184" width="1000" height="132" rx="16" fill="#eeecfb"/>
+                <text class="lane-label" fill="#006d7d" transform="translate(34 90) rotate(-90)" text-anchor="middle">ADMIN</text>
+                <text class="lane-label" fill="#5543b6" transform="translate(34 250) rotate(-90)" text-anchor="middle">USER</text>
+>>>>>>> Stashed changes
 
-                <!-- arrows (drawn first so boxes sit on top) -->
                 <path class="flow" d="M180 124 V248 H276"/>
                 <path class="flow" d="M430 248 H451"/>
                 <path class="flow" d="M530 216 V92 H626"/>
                 <path class="flow" d="M705 124 V248 H801"/>
                 <path class="flow" d="M780 92 H801"/>
 
-                <!-- admin boxes -->
                 <g>
                   <rect x="105" y="60" width="150" height="64" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/>
                   <text class="t" x="123" y="88">Add resources</text><text class="s" x="123" y="108">Inventory</text>
+<<<<<<< Updated upstream
                   <circle cx="105" cy="60" r="12" fill="#2563eb"/><text class="n" x="105" y="64.5" text-anchor="middle">1</text>
+=======
+                  <circle cx="105" cy="60" r="12" fill="#00a9bd"/><text class="n-dark" x="105" y="64.5" text-anchor="middle">1</text>
+>>>>>>> Stashed changes
 
                   <rect x="630" y="60" width="150" height="64" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/>
                   <text class="t" x="648" y="88">Schedule</text><text class="s" x="648" y="108">Scheduling · Calendar</text>
+<<<<<<< Updated upstream
                   <circle cx="630" cy="60" r="12" fill="#2563eb"/><text class="n" x="630" y="64.5" text-anchor="middle">4</text>
 
                   <rect x="805" y="60" width="150" height="64" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>
+=======
+                  <circle cx="630" cy="60" r="12" fill="#00a9bd"/><text class="n-dark" x="630" y="64.5" text-anchor="middle">4</text>
+
+                  <rect x="805" y="60" width="150" height="64" rx="12" fill="#ffffff" stroke="#00a9bd" stroke-width="2" stroke-dasharray="5 4"/>
+>>>>>>> Stashed changes
                   <text class="t" x="823" y="88">Track usage</text><text class="s" x="823" y="108">Analytics</text>
                 </g>
 
-                <!-- user boxes -->
                 <g>
                   <rect x="280" y="216" width="150" height="64" rx="12" fill="#fff" stroke="#0d9488" stroke-width="2"/>
                   <text class="t" x="298" y="244">Browse</text><text class="s" x="298" y="264">Browse resources</text>
@@ -375,7 +536,6 @@
               </svg>
             </div>
 
-            <!-- Mobile: same flow as a simple list -->
             <ol class="steps-mobile" aria-label="Steps">
               <li class="is-admin"><span class="tag">Admin</span><strong>Add resources</strong><small>Inventory</small></li>
               <li class="is-user"><span class="tag">User</span><strong>Browse</strong><small>Browse resources</small></li>
@@ -387,7 +547,6 @@
           </div>
         </section>
 
-        <!-- ---------- Admin & User ---------- -->
         <section class="roles" id="roles" aria-labelledby="roles-title">
           <div class="wrap">
             <p class="eyebrow">Two roles</p>
@@ -407,7 +566,7 @@
                   <li><strong>Dashboard</strong><span>See the whole organization at a glance.</span></li>
                   <li><strong>Inventory</strong><span>Add and manage every resource.</span></li>
                   <li><strong>People</strong><span>Manage the members of your organization.</span></li>
-                  <li><strong>Scheduling &amp; Calendar</strong><span>Set availability and see all bookings.</span></li>
+                  <li><strong>Scheduling and calendar</strong><span>Set availability and see all bookings.</span></li>
                   <li><strong>Analytics</strong><span>Understand how resources are used.</span></li>
                 </ul>
               </article>
@@ -419,42 +578,114 @@
                   </span>
                   <h3>User</h3>
                 </div>
-                <p class="who">Joins an Organization and uses the Resources available to them.</p>
+                <p class="who">Joins an organization and uses the resources available to them.</p>
                 <ul class="features">
                   <li><strong>Dashboard</strong><span>Your requests and bookings in one view.</span></li>
-                  <li><strong>Browse Resources</strong><span>See what is available.</span></li>
-                  <li><strong>Request Resources</strong><span>Ask for what you need.</span></li>
-                  <li><strong>My Requests</strong><span>Follow each request until it is answered.</span></li>
+                  <li><strong>Browse resources</strong><span>See what is available.</span></li>
+                  <li><strong>Request resources</strong><span>Ask for what you need.</span></li>
+                  <li><strong>My requests</strong><span>Follow each request until it is answered.</span></li>
                   <li><strong>Reservations</strong><span>Keep track of what you have booked.</span></li>
                 </ul>
               </article>
             </div>
           </div>
         </section>
+
+        <section id="team" aria-labelledby="team-title">
+          <div class="wrap">
+            <p class="eyebrow">About us</p>
+            <h2 class="section-title" id="team-title">Meet the team</h2>
+            <p class="section-lead">The people who designed and built CompassOrbit.</p>
+
+            <div class="team-grid">
+              <article class="team-card">
+                <div class="avatar">
+                  <span class="avatar-fallback" aria-hidden="true">TM</span>
+                  <img src="%PUBLIC_URL%/team/member-1.jpg" alt="Photo of Team Member One" width="120" height="120" loading="lazy" onerror="this.remove()" />
+                </div>
+                <h3>Team Member One</h3>
+                <p class="team-role">Role or title</p>
+                <p class="team-bio">Write one or two sentences about this person and what they worked on.</p>
+                <a class="btn btn-outline" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">View profile<span class="sr-only"> (opens in a new tab)</span> &rarr;</a>
+              </article>
+
+              <article class="team-card">
+                <div class="avatar">
+                  <span class="avatar-fallback" aria-hidden="true">TM</span>
+                  <img src="%PUBLIC_URL%/team/member-2.jpg" alt="Photo of Team Member Two" width="120" height="120" loading="lazy" onerror="this.remove()" />
+                </div>
+                <h3>Team Member Two</h3>
+                <p class="team-role">Role or title</p>
+                <p class="team-bio">Write one or two sentences about this person and what they worked on.</p>
+                <a class="btn btn-outline" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">View profile<span class="sr-only"> (opens in a new tab)</span> &rarr;</a>
+              </article>
+
+              <article class="team-card">
+                <div class="avatar">
+                  <span class="avatar-fallback" aria-hidden="true">TM</span>
+                  <img src="%PUBLIC_URL%/team/member-3.jpg" alt="Photo of Team Member Three" width="120" height="120" loading="lazy" onerror="this.remove()" />
+                </div>
+                <h3>Team Member Three</h3>
+                <p class="team-role">Role or title</p>
+                <p class="team-bio">Write one or two sentences about this person and what they worked on.</p>
+                <a class="btn btn-outline" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">View profile<span class="sr-only"> (opens in a new tab)</span> &rarr;</a>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section class="cta" aria-labelledby="cta-title">
           <div class="wrap">
             <div class="cta-box">
-              <h2 id="cta-title">Ready to get your Resources Organized?</h2>
-              <p>Create an Account to get Started.</p>
+              <h2 id="cta-title">Ready to get your resources organized?</h2>
+              <p>Create an account to get started.</p>
               <div class="hero-actions" style="justify-content:center">
-                <a class="btn btn-outline" href="/signup">Sign Up</a>
-                <a class="btn btn-outline" href="/login">Log In</a>
+                <a class="btn btn-outline" href="/signup">Sign up</a>
+                <a class="btn btn-outline" href="/login">Log in</a>
               </div>
             </div>
           </div>
         </section>
       </main>
 
+<<<<<<< Updated upstream
       <footer class="footer"><div class="wrap">ResourceHub</div></footer>
+=======
+      <footer class="footer">
+        <div class="wrap">
+          <a href="/" class="brand"><span class="logo-mark" aria-hidden="true">C</span> CompassOrbit</a>
+          <nav aria-label="Footer">
+            <a href="#how">How it works</a>
+            <a href="#roles">Admin &amp; user</a>
+            <a href="#team">Team</a>
+            <a href="/login">Log in</a>
+            <a href="/signup">Sign up</a>
+          </nav>
+          <span>&copy; <span id="year">2026</span> CompassOrbit</span>
+        </div>
+      </footer>
+>>>>>>> Stashed changes
     </div>
 
     <div id="root">
       <div class="splash" role="status" aria-live="polite">
+<<<<<<< Updated upstream
         <div class="logo-mark" aria-hidden="true">R</div>
         <h1>ResourceHub</h1>
         <p>Manage Resources, Requests, and Reservations for your Organization in One Place.</p>
+=======
+        <div class="logo-mark" aria-hidden="true">C</div>
+        <h1>CompassOrbit</h1>
+        <p>Manage resources, requests, and reservations for your organization in one place.</p>
+>>>>>>> Stashed changes
         <div class="splash-bar" aria-hidden="true"></div>
+        <noscript><p>You need to enable JavaScript to use CompassOrbit.</p></noscript>
       </div>
     </div>
+
+    <script>
+      var y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+    </script>
   </body>
 </html>
