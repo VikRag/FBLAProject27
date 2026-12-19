@@ -10,7 +10,6 @@ import AdminDashboard from './components/admin/adminDashboard/adminDashboard';
 import AdminInventory from './components/admin/adminInventory/adminInventory';
 import AdminPeople from './components/admin/adminPeople/adminPeople';
 import AdminScheduling from './components/admin/adminScheduling/adminScheduling';
-import AdminSidebar from './components/admin/adminSidebar/adminSidebar';
 
 import Login from './components/auth/login/login';
 import Signup from './components/auth/signup/signup';
@@ -83,14 +82,14 @@ export default function App() {
     <div className="app-container">
       <Navbar accountName={user ? accountName : ''} onLogout={handleLogout} />
       <div className="app-layout">
-        {isAdminRoute && <AdminSidebar />}
+        {/* Admin pages render <AdminSidebar /> themselves, so it is not rendered here. */}
         {isUserRoute && <UserSidebar />}
-        <main className="page-content">
+        <div className="page-content">
           {Page ? <Page /> : <>
             <h1>Welcome to CompassOrbit</h1>
             {!user && <><p>Choose an area to continue.</p><a href="/login">Login</a>{' | '}<a href="/signup">Create Account</a></>}
           </>}
-        </main>
+        </div>
       </div>
       <Footer />
     </div>

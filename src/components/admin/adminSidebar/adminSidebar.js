@@ -1,21 +1,31 @@
 import './adminSidebar.css';
 
+const LINKS = [
+    { href: '/admin/dashboard', label: 'Dashboard' },
+    { href: '/admin/scheduling', label: 'Scheduling' },
+    { href: '/admin/people', label: 'People' },
+    { href: '/admin/inventory', label: 'Inventory' },
+    { href: '/admin/calendar', label: 'Calendar' },
+    { href: '/admin/analytics', label: 'Analytics' },
+];
+
+// Render this once per page. Each admin page already renders it, so do not also put it in a shared layout.
 const AdminSidebar = () => {
+    const path = window.location.pathname.replace(/\/$/, '');
     return (
         <aside className="admin-sidebar">
-            <h2>Admin Sidebar</h2>
+            <h2>Admin</h2>
             <nav aria-label="Admin navigation">
                 <ul>
-                    <li><a href="/admin/dashboard">Dashboard</a></li>
-                    <li><a href="/admin/scheduling">Scheduling</a></li>
-                    <li><a href="/admin/people">People</a></li>
-                    <li><a href="/admin/inventory">Inventory</a></li>
-                    <li><a href="/admin/calendar">Calendar</a></li>
-                    <li><a href="/admin/analytics">Analytics</a></li>
+                    {LINKS.map(({ href, label }) => (
+                        <li key={href}>
+                            <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+                        </li>
+                    ))}
                 </ul>
             </nav>
         </aside>
     );
-}
+};
 
 export default AdminSidebar;

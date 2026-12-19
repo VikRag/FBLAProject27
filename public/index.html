@@ -5,6 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#eef1f5" />
+    <title>CompassOrbit: Manage and Reserve Your Organization's Resources</title>
+    <meta
+      name="description"
+      content="CompassOrbit helps organizations manage their resources and lets members browse, request, and reserve them."
     <title>CompassOrbit: manage and reserve your organization's resources</title>
     <meta
       name="description"
@@ -170,6 +174,22 @@
       .features strong { font-weight: 600; }
       .features span { display: block; font-size: 0.9rem; color: var(--muted); }
 
+      /* ---------- Team ---------- */
+      .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+      .team-card { padding: 1.75rem 1.5rem; text-align: center; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 6px 20px rgba(24, 35, 63, 0.08); }
+      .avatar {
+        width: 96px; height: 96px; margin: 0 auto 1rem; display: grid; place-items: center; overflow: hidden;
+        font-size: 1.9rem; font-weight: 700; color: #102037; border-radius: 50%;
+        background: linear-gradient(135deg, #57e5f5, #8878ff);
+      }
+      .avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .team-card h3 { margin: 0 0 0.15rem; font-size: 1.15rem; }
+      .team-card .member-role { margin: 0 0 0.75rem; font-size: 0.9rem; font-weight: 600; color: var(--brand-dark); }
+      .team-card .bio { margin: 0 0 1rem; font-size: 0.92rem; color: var(--muted); }
+      .team-links { display: flex; justify-content: center; gap: 0.9rem; font-size: 0.9rem; font-weight: 600; }
+      .team-links a { color: var(--brand-dark) !important; }
+      .team-links a:hover { text-decoration: underline !important; }
+
       .cta { padding: 4rem 0; }
       .cta-box { padding: 2.75rem 1.5rem; text-align: center; color: #ffffff; border-radius: 22px; background: linear-gradient(135deg, #18233f 0%, #50458d 58%, #116778 100%); }
       .cta-box h2 { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 3.5vw, 2rem); }
@@ -202,10 +222,11 @@
         <div class="wrap">
           <a href="/" class="brand"><span class="logo-mark" aria-hidden="true">C</span> CompassOrbit</a>
           <nav class="nav" aria-label="Main">
-            <a class="link" href="#how">How it works</a>
+            <a class="link" href="#how">How It Works</a>
             <a class="link" href="#roles">Admin &amp; User</a>
-            <a class="btn btn-outline" href="/login">Log in</a>
-            <a class="btn btn-primary" href="/signup">Sign up</a>
+            <a class="link" href="#team">Team</a>
+            <a class="btn btn-outline" href="/login">Log In</a>
+            <a class="btn btn-primary" href="/signup">Sign Up</a>
           </nav>
         </div>
       </header>
@@ -216,18 +237,21 @@
           <div class="wrap">
             <div>
               <p class="eyebrow">Resource Management</p>
-              <h1 id="hero-title">Every Resource, <span>one Place</span>.</h1>
+              <h1 id="hero-title">Every Resource, <span>One Place</span>.</h1>
               <p class="lead">
+                CompassOrbit helps your organization keep track of what it owns and lets members browse, request, and
+                reserve it without the back-and-forth.
                 CompassOrbit helps your Organization keep track of what it Owns, and lets Members Browse, Request, and
                 Reserve it without the Back-and-Forth.
               </p>
               <div class="hero-actions">
                 <a class="btn btn-primary" href="/signup">Get Started</a>
-                <a class="btn btn-outline" href="#how">How it Works</a>
+                <a class="btn btn-outline" href="#how">How It Works</a>
               </div>
             </div>
 
             <div class="hero-art">
+              <svg viewBox="0 0 520 420" role="img" aria-label="Illustration of the CompassOrbit dashboard with a calendar, a resource list, and a confirmed reservation">
               <svg viewBox="0 0 520 420" role="img" aria-label="Illustration of the CompassOrbit dashboard with a calendar, resource list and a confirmed reservation">
                 <defs>
                   <linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#57e5f5"/><stop offset="1" stop-color="#8878ff"/></linearGradient>
@@ -316,13 +340,13 @@
         <!-- ---------- Diagram: how it works ---------- -->
         <section id="how" aria-labelledby="how-title">
           <div class="wrap">
-            <p class="eyebrow">How it Works</p>
-            <h2 class="section-title" id="how-title">From “we have it” to “it’s booked”</h2>
-            <p class="section-lead">Admins set up the Resources. Users find what they need and ask for it. Admins Schedule it, and it lands in the Calendar.</p>
+            <p class="eyebrow">How It Works</p>
+            <h2 class="section-title" id="how-title">From “We Have It” to “It’s Booked”</h2>
+            <p class="section-lead">Admins add resources in Inventory. Users browse and request what they need. Admins schedule it in Scheduling, and it appears on the Calendar.</p>
 
             <!-- Desktop: swim-lane diagram -->
             <div class="diagram-card">
-              <svg viewBox="0 0 1000 340" role="img" aria-label="Diagram. An admin adds resources, a user browses and requests one, the admin schedules it, then the user gets a reservation and the admin tracks usage in analytics.">
+              <svg viewBox="0 0 1000 340" role="img" aria-label="Diagram: an admin adds resources, a user browses and requests one, the admin schedules it, then the user gets a reservation and the admin tracks usage in Analytics.">
                 <defs>
                   <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#65718a"/></marker>
                 </defs>
@@ -349,6 +373,7 @@
                 <!-- admin boxes -->
                 <g>
                   <rect x="105" y="60" width="150" height="64" rx="12" fill="#ffffff" stroke="#00a9bd" stroke-width="2"/>
+                  <text class="t" x="123" y="88">Add Resources</text><text class="s" x="123" y="108">Inventory</text>
                   <text class="t" x="123" y="88">Add resources</text><text class="s" x="123" y="108">Inventory</text>
                   <circle cx="105" cy="60" r="12" fill="#00a9bd"/><text class="n" x="105" y="64.5" text-anchor="middle">1</text>
 
@@ -357,12 +382,18 @@
                   <circle cx="630" cy="60" r="12" fill="#00a9bd"/><text class="n" x="630" y="64.5" text-anchor="middle">4</text>
 
                   <rect x="805" y="60" width="150" height="64" rx="12" fill="#ffffff" stroke="#705bdb" stroke-width="2" stroke-dasharray="5 4"/>
+                  <text class="t" x="823" y="88">Track Usage</text><text class="s" x="823" y="108">Analytics</text>
                   <text class="t" x="823" y="88">Track usage</text><text class="s" x="823" y="108">Analytics</text>
                 </g>
 
                 <!-- user boxes -->
                 <g>
                   <rect x="280" y="216" width="150" height="64" rx="12" fill="#ffffff" stroke="#705bdb" stroke-width="2"/>
+                  <text class="t" x="298" y="244">Browse</text><text class="s" x="298" y="264">Browse Resources</text>
+                  <circle cx="280" cy="216" r="12" fill="#705bdb"/><text class="n" x="280" y="220.5" text-anchor="middle">2</text>
+
+                  <rect x="455" y="216" width="150" height="64" rx="12" fill="#ffffff" stroke="#705bdb" stroke-width="2"/>
+                  <text class="t" x="473" y="244">Request</text><text class="s" x="473" y="264">Request Resources</text>
                   <text class="t" x="298" y="244">Browse</text><text class="s" x="298" y="264">Browse resources</text>
                   <circle cx="280" cy="216" r="12" fill="#705bdb"/><text class="n" x="280" y="220.5" text-anchor="middle">2</text>
 
@@ -379,12 +410,12 @@
 
             <!-- Mobile: same flow as a simple list -->
             <ol class="steps-mobile" aria-label="Steps">
-              <li class="is-admin"><span class="tag">Admin</span><strong>Add resources</strong><small>Inventory</small></li>
-              <li class="is-user"><span class="tag">User</span><strong>Browse</strong><small>Browse resources</small></li>
-              <li class="is-user"><span class="tag">User</span><strong>Request</strong><small>Request resources</small></li>
+              <li class="is-admin"><span class="tag">Admin</span><strong>Add Resources</strong><small>Inventory</small></li>
+              <li class="is-user"><span class="tag">User</span><strong>Browse</strong><small>Browse Resources</small></li>
+              <li class="is-user"><span class="tag">User</span><strong>Request</strong><small>Request Resources</small></li>
               <li class="is-admin"><span class="tag">Admin</span><strong>Schedule</strong><small>Scheduling · Calendar</small></li>
               <li class="is-user"><span class="tag">User</span><strong>Reservation</strong><small>Reservations</small></li>
-              <li class="is-admin"><span class="tag">Admin</span><strong>Track usage</strong><small>Analytics</small></li>
+              <li class="is-admin"><span class="tag">Admin</span><strong>Track Usage</strong><small>Analytics</small></li>
             </ol>
           </div>
         </section>
@@ -392,8 +423,8 @@
         <!-- ---------- Admin & User ---------- -->
         <section class="roles" id="roles" aria-labelledby="roles-title">
           <div class="wrap">
-            <p class="eyebrow">Two roles</p>
-            <h2 class="section-title" id="roles-title">Built for the people who run it and the people who use it</h2>
+            <p class="eyebrow">Two Roles</p>
+            <h2 class="section-title" id="roles-title">Built for the People Who Run It and the People Who Use It</h2>
             <p class="section-lead">Everyone gets a dashboard that fits what they do.</p>
 
             <div class="role-grid">
@@ -409,7 +440,7 @@
                   <li><strong>Dashboard</strong><span>See the whole organization at a glance.</span></li>
                   <li><strong>Inventory</strong><span>Add and manage every resource.</span></li>
                   <li><strong>People</strong><span>Manage the members of your organization.</span></li>
-                  <li><strong>Scheduling &amp; Calendar</strong><span>Set availability and see all bookings.</span></li>
+                  <li><strong>Scheduling &amp; Calendar</strong><span>Approve requests and see all bookings.</span></li>
                   <li><strong>Analytics</strong><span>Understand how resources are used.</span></li>
                 </ul>
               </article>
@@ -421,9 +452,9 @@
                   </span>
                   <h3>User</h3>
                 </div>
-                <p class="who">Joins an Organization and uses the Resources available to them.</p>
+                <p class="who">Joins an organization and uses the resources available to them.</p>
                 <ul class="features">
-                  <li><strong>Dashboard</strong><span>Your requests and bookings in one view.</span></li>
+                  <li><strong>Dashboard</strong><span>See your requests and bookings in one view.</span></li>
                   <li><strong>Browse Resources</strong><span>See what is available.</span></li>
                   <li><strong>Request Resources</strong><span>Ask for what you need.</span></li>
                   <li><strong>My Requests</strong><span>Follow each request until it is answered.</span></li>
@@ -433,11 +464,40 @@
             </div>
           </div>
         </section>
+
+        <section id="team" aria-labelledby="team-title">
+          <div class="wrap">
+            <p class="eyebrow">Our Team</p>
+            <h2 class="section-title" id="team-title">Meet the Team</h2>
+            <p class="section-lead">The people who design, build, and run CompassOrbit.</p>
+            <div class="team-grid">
+              <article class="team-card">
+                <div class="avatar"><img src="/team/adhvikraghaula.jpg" alt="Adhvik Raghuaula" /></div>
+                <h3>Adhvik Raghuaula</h3>
+                <p class="member-role">Software Developer</p>
+                <div class="team-links"><a href="https://www.linkedin.com/in/adhvik-raghaula-8767433a1/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+              </article>
+              <article class="team-card">
+                <div class="avatar"><img src="/team/aaryansingh.jpg" alt="Aaryan Singh" /></div>
+                <h3>Aaryan Singh</h3>
+                <p class="member-role">Software Developer</p>
+                <div class="team-links"><a href="https://www.linkedin.com/in/aaryan-singh-0b38293b0/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+              </article>
+              <article class="team-card">
+                <div class="avatar"><img src="/team/aayushsingh.jpg" alt="Aayush Singh" /></div>
+                <h3>Aayush Singh</h3>
+                <p class="member-role">Software Developer</p>
+                <div class="team-links"><a href="https://www.linkedin.com/in/aayush-singh-sep0921/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section class="cta" aria-labelledby="cta-title">
           <div class="wrap">
             <div class="cta-box">
-              <h2 id="cta-title">Ready to get your Resources Organized?</h2>
-              <p>Create an Account to get Started.</p>
+              <h2 id="cta-title">Ready to Get Your Resources Organized?</h2>
+              <p>Create an account to get started.</p>
               <div class="hero-actions" style="justify-content:center">
                 <a class="btn btn-outline" href="/signup">Sign Up</a>
                 <a class="btn btn-outline" href="/login">Log In</a>
@@ -447,6 +507,7 @@
         </section>
       </main>
 
+      <footer class="footer"><div class="wrap">&copy; 2026 CompassOrbit</div></footer>
       <footer class="footer"><div class="wrap">CompassOrbit</div></footer>
     </div>
 
@@ -454,6 +515,7 @@
       <div class="splash" role="status" aria-live="polite">
         <div class="logo-mark" aria-hidden="true">C</div>
         <h1>CompassOrbit</h1>
+        <p>Manage resources, requests, and reservations for your organization in one place.</p>
         <p>Manage Resources, Requests, and Reservations for your Organization in One Place.</p>
         <div class="splash-bar" aria-hidden="true"></div>
       </div>
