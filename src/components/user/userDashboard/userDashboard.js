@@ -23,7 +23,7 @@ export default function UserDashboard() {
     <div className="user-dashboard">
       <h2>User Dashboard</h2>
       <h3>Welcome, {username}!</h3>
-      <p>You are viewing the ResourceHub User Dashboard.</p>
+      <p>You are viewing the CompassOrbit User Dashboard.</p>
       <p>Browse available resources, submit requests, and manage your reservations.</p>
     </div>
   );

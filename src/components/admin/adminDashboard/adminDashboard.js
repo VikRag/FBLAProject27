@@ -150,6 +150,10 @@ export default function AdminDashboard() {
           </div>
         </div>
       </main>
+      <h2>Admin Dashboard</h2>
+      <h3>Welcome, {username}!</h3>
+      <p>You are viewing the CompassOrbit Admin Dashboard.</p>
+      <p>Manage your organization's resources, inventory, members, and requests.</p>
     </div>
   );
 }

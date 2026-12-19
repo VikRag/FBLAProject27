@@ -48,6 +48,8 @@ body:has(.login) {
   justify-content: center;
   min-width: 0;
   padding: 2.5rem 2.5rem 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(24, 35, 63, 0.1);
 }
 
 .login h2 {
@@ -232,6 +234,12 @@ body:has(.login) {
 }
 .login .form-error { color: #a52727;  background: #fff0ef;  border-color: #f2c5c2; }
 .login .form-info  { color: var(--success); background: var(--success-soft); border-color: rgba(20, 134, 90, 0.3); }
+
+/* ---------- Password strength ---------- */
+.login .strength { margin: 0.2rem 0 0; font-size: 0.8rem; font-weight: 600; }
+.login .strength-weak   { color: var(--danger); }
+.login .strength-okay   { color: var(--warning); }
+.login .strength-strong { color: var(--success); }
 
 /* ---------- Divider & footer link ---------- */
 .login .divider {

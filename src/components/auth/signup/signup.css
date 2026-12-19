@@ -1,28 +1,28 @@
 .signup {
   /* Theme */
-  --brand: #2563eb;
-  --brand-dark: #1d4ed8;
-  --brand-soft: #eff6ff;
-  --text: #0f172a;
-  --text-muted: #64748b;
-  --border: #cbd5e1;
+  --brand: #008b9e;
+  --brand-dark: #006d7d;
+  --brand-soft: rgba(0, 169, 189, 0.12);
+  --text: #202a3f;
+  --text-muted: #65718a;
+  --border: #d3dbe7;
   --surface: #ffffff;
-  --field-bg: #f8fafc;
+  --field-bg: #f6f8fb;
   --danger: #b91c1c;
   --danger-soft: #fef2f2;
-  --success: #15803d;
-  --success-soft: #f0fdf4;
-  --warning: #b45309;
+  --success: #14865a;
+  --success-soft: rgba(20, 134, 90, 0.1);
+  --warning: #f6c76b;
 
   /* Shape */
   --radius: 10px;
   --radius-lg: 16px;
-  --ring: 0 0 0 3px rgba(37, 99, 235, 0.25);
+  --ring: 0 0 0 3px rgba(0, 169, 189, 0.24);
   --ease: 0.18s ease;
 }
 
 body:has(.signup) {
-  background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 60%);
+  background: linear-gradient(180deg, #e5eaf1 0%, #eef1f5 60%);
 }
 
 .signup {
@@ -35,9 +35,9 @@ body:has(.signup) {
   overflow: hidden;            
   color: var(--text);
   background: var(--surface);
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border);
   border-radius: calc(var(--radius-lg) + 4px);
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 20px 50px rgba(24, 35, 63, 0.12);
 }
 
 .signup-main { padding: 2.5rem 2.5rem 2rem; min-width: 0; }
@@ -74,8 +74,8 @@ body:has(.signup) {
   transition: border-color var(--ease), box-shadow var(--ease), background var(--ease);
 }
 
-.signup input::placeholder { color: #94a3b8; }
-.signup input:not([type='radio']):hover:not(:disabled) { border-color: #94a3b8; }
+.signup input::placeholder { color: var(--text-muted); }
+.signup input:not([type='radio']):hover:not(:disabled) { border-color: #657292; }
 
 .signup input:not([type='radio']):focus {
   outline: none;
@@ -84,7 +84,7 @@ body:has(.signup) {
   box-shadow: var(--ring);
 }
 
-.signup input:disabled { background: #f1f5f9; cursor: not-allowed; }
+.signup input:disabled { background: #e9edf3; cursor: not-allowed; }
 
 .signup input[aria-invalid='true'] {
   border-color: #dc2626;
@@ -118,8 +118,8 @@ body:has(.signup) {
   font-size: 1rem;
   font-weight: 600;
   font-family: inherit;
-  color: #fff;
-  background: var(--brand);
+  color: #102037;
+  background: #49d7e5;
   border: 0;
   border-radius: var(--radius);
   cursor: pointer;
@@ -127,7 +127,8 @@ body:has(.signup) {
 }
 .signup button:hover:not(:disabled) {
   background: var(--brand-dark);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 169, 189, 0.2);
 }
 .signup button:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
 .signup button:focus-visible { outline: none; box-shadow: var(--ring); }
@@ -141,8 +142,8 @@ body:has(.signup) {
 }
 .signup .google-btn:hover:not(:disabled) {
   background: var(--field-bg);
-  border-color: #94a3b8;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  border-color: #9ca8ba;
+  box-shadow: 0 2px 8px rgba(24, 35, 63, 0.08);
 }
 
 .signup .link-btn {
@@ -173,8 +174,8 @@ body:has(.signup) {
   border-radius: var(--radius);
   border: 1px solid transparent;
 }
-.signup .form-error { color: var(--danger);  background: var(--danger-soft);  border-color: #fecaca; }
-.signup .form-info  { color: var(--success); background: var(--success-soft); border-color: #bbf7d0; }
+.signup .form-error { color: #a52727;  background: #fff0ef;  border-color: #f2c5c2; }
+.signup .form-info  { color: var(--success); background: var(--success-soft); border-color: rgba(20, 134, 90, 0.3); }
 
 /* ---------- Password strength ---------- */
 .signup .strength { margin: 0.2rem 0 0; font-size: 0.8rem; font-weight: 600; }
@@ -192,7 +193,7 @@ body:has(.signup) {
   color: var(--text-muted);
 }
 .signup .divider::before,
-.signup .divider::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
+.signup .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
 .signup .alt-link {
   margin: 1.25rem 0 0;
@@ -220,7 +221,7 @@ body:has(.signup) {
   gap: 0.75rem;
   padding: 2.5rem 2rem;
   color: #fff;
-  background: linear-gradient(160deg, #1e40af 0%, #2563eb 55%, #3b82f6 100%);
+  background: linear-gradient(160deg, #18233f 0%, #344779 55%, #6254a8 100%);
   overflow: hidden;
 }
 /* soft decorative circles */
@@ -275,9 +276,9 @@ body:has(.signup) {
 
 .signup .role-option.selected {
   color: var(--text);
-  background: #fff;
-  border-color: #fff;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+  background: #ffffff;
+  border-color: #57d2e0;
+  box-shadow: 0 8px 20px rgba(24, 35, 63, 0.14);
 }
 
 .signup .role-option input {
@@ -285,10 +286,10 @@ body:has(.signup) {
   width: 1.15rem;
   height: 1.15rem;
   margin: 0.2rem 0 0;
-  accent-color: #fff;
+  accent-color: #00a9bd;
 }
 .signup .role-option.selected input { accent-color: var(--brand); }
-.signup .role-option input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: none; }
+.signup .role-option input:focus-visible { outline: 2px solid #57d2e0; outline-offset: 2px; box-shadow: none; }
 
 .signup .role-option span { display: grid; gap: 0.25rem; }
 .signup .role-option strong { font-size: 1.05rem; }
