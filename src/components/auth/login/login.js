@@ -6,12 +6,6 @@ import './login.css';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const HIGHLIGHTS = [
-  'Browse and request resources',
-  'Keep track of your reservations',
-  'Manage inventory, people, and schedules',
-];
-
 const AUTH_ERRORS = {
   'auth/invalid-credential': 'Incorrect email or password.',
   'auth/wrong-password': 'Incorrect email or password.',
@@ -93,14 +87,11 @@ export default function Login() {
       <aside className="login-side">
         <p className="login-brand">CompassOrbit</p>
         <p className="login-side-title">Welcome back</p>
-        <p className="login-side-text">Log in to manage your organization’s resources, or to browse, request, and reserve what you need.</p>
-        <ul className="login-points">
-          {HIGHLIGHTS.map((item) => <li key={item}>{item}</li>)}
-        </ul>
+        <p className="login-side-text">Log in to pick up where you left off.</p>
       </aside>
 
       <section className="login-main">
-        <h2>Log In to Your CompassOrbit Account</h2>
+        <h2>Log In to CompassOrbit</h2>
         <form onSubmit={handleSubmit} noValidate>
           <label htmlFor="login-email">Email</label>
           <input id="login-email" ref={emailRef} type="email" autoComplete="email" inputMode="email" autoCapitalize="none" placeholder="you@example.com" value={email} disabled={busy} onChange={(e) => { setEmail(e.target.value); clearError('email'); }} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'login-email-err' : undefined} />
@@ -118,7 +109,7 @@ export default function Login() {
 
           <button type="submit" disabled={busy}>{busy ? 'Please wait…' : 'Login'}</button>
           <div className="divider"><span>or</span></div>
-          <button type="button" className="google-btn" onClick={handleGoogle} disabled={busy}>Continue with Google</button>
+          <button type="button" className="google-btn" onClick={handleGoogle} disabled={busy}>{busy ? 'Please wait…' : 'Continue with Google'}</button>
           <button type="button" className="link-btn" onClick={handleReset} disabled={busy}>Forgot Password?</button>
         </form>
         <p className="alt-link">New Here? <a href="/signup">Create an Account</a></p>
